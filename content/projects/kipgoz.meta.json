@@ -6,7 +6,6 @@
   "role": "contributor",
   "featured": true,
   "order": 2,
-  "client": { "en": "A special-education institution", "tr": "Bir özel eğitim kurumu" },
   "credits": { "en": "TÜBİTAK 1812 BiGG team project; software coordinator", "tr": "TÜBİTAK 1812 BiGG ekip projesi; yazılım koordinatörü" },
   "links": {}
 }
