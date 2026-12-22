@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Emin Dündar — Mobile, Web, Backend & AI",
-    "description": "I build products end to end: mobile apps, web, backend and AI integrations."
+    "title": "Emin Dündar — Software Consultant, Mobile & Web Developer",
+    "description": "Software consultant in Istanbul. Flutter mobile apps, Next.js web projects, Node.js services, and ERP, NIR and AI integrations."
   },
   "Nav": {
     "home": "Home",
@@ -21,10 +21,10 @@
     "allWork": "All work"
   },
   "Hero": {
-    "eyebrow": "Mobile · Web · Backend · AI — Istanbul",
-    "headline": "I build products end to end.",
-    "sub": "Flutter apps, Next.js web, Node backends and AI integrations, shipped as one system.",
-    "cta": "Explore work",
+    "eyebrow": "Emin Dündar — Istanbul, Türkiye",
+    "headline": "Software consultant, mobile and web developer.",
+    "sub": "I develop mobile apps with Flutter, web projects with Next.js and services with Node.js. At Feedback Yazılım I work on ERP and NIR integrations, SQL data migration and process automation.",
+    "cta": "View projects",
     "scroll": "Scroll"
   },
   "Capabilities": {
@@ -38,12 +38,12 @@
   },
   "AboutTeaser": {
     "heading": "About",
-    "body": "Management Information Systems graduate (Pamukkale, 2025). Mobile-first by habit, full-stack by necessity: I own the app, the API and the data behind it. Currently shipping ERP and NIR integrations and Claude-powered automation for a feed-industry software consultancy.",
+    "body": "I hold a bachelor's degree in Management Information Systems (Pamukkale University, 2025). As a software consultant at Feedback Yazılım I roll out feed-formulation software, move customers' Excel records to SQL, and develop integrations with NIR devices and ERP systems. Alongside that I develop mobile and web applications together with their backends.",
     "more": "More about me"
   },
   "Cta": {
-    "eyebrow": "Available for new projects",
-    "heading": "Let's build something.",
+    "eyebrow": "Open to roles and projects",
+    "heading": "Write to me about a role or a project.",
     "button": "Get in touch"
   },
   "NotFound": {
@@ -99,25 +99,26 @@
   },
   "About": {
     "title": "About",
-    "description": "Who I am, where I've worked, what I've learned.",
-    "intro": "I'm Emin — a Management Information Systems graduate who builds mobile apps, web products and the backends behind them, with a habit of wiring AI into the workflow. Based in Istanbul.",
+    "description": "Work history, skills, certificates and CV of Emin Dündar, software consultant and developer in Istanbul.",
+    "intro": "I am a software consultant and developer based in Istanbul, with a bachelor's degree in Management Information Systems. My work covers needs analysis, development, data migration, integration and user training.",
     "timelineHeading": "Timeline",
     "certsHeading": "Certificates",
     "howHeading": "How I work",
-    "how1": "Spec first. I write the problem down before the code.",
-    "how2": "End to end. The app, the API and the data are one system.",
-    "how3": "AI as a tool, not a shortcut. Every generated line is reviewed and tested.",
-    "how4": "Ship small, measure, iterate.",
+    "how1": "Requirements come first: scope, users and data are written down before development starts.",
+    "how2": "The app, the API and the data model are designed together.",
+    "how3": "AI tools speed up the work; every generated line is reviewed and tested before release.",
+    "how4": "Delivery happens in small releases, followed by user training and support.",
     "eventsHeading": "Community & events",
     "cvHeading": "CV",
     "cvDownloadEn": "Download CV (EN)",
     "cvDownloadTr": "Download CV (TR)",
-    "present": "Present"
+    "present": "Present",
+    "skillsHeading": "Skills"
   },
   "Services": {
     "title": "Services",
-    "description": "What I build for clients.",
-    "intro": "Available for freelance and project work. Four things I do well:",
+    "description": "Mobile, web, AI and ERP services for project-based work.",
+    "intro": "I take on freelance and project-based work in four areas. Each one links to a related case study.",
     "cta": "Start a project",
     "seeCase": "See a case"
   },
@@ -177,5 +178,45 @@
     "lastPush": "Last push",
     "commits": "{count, plural, =0 {No public commits} one {# public commit} other {# public commits}} in the last 30 days",
     "source": "From GitHub"
+  },
+  "Terminal": {
+    "title": "terminal",
+    "open": "Open terminal",
+    "close": "close",
+    "output": "Terminal output",
+    "input": "Command",
+    "placeholder": "help",
+    "shortcuts": "Quick commands",
+    "welcome": "Browse this site from the command line. Type help, or tap a command below.",
+    "keys": "Tab completes, ↑ ↓ walks the history, Esc closes, Ctrl/⌘+K opens.",
+    "help": {
+      "help": "list the commands",
+      "whoami": "who I am, in short",
+      "projects": "list projects; filter by field or technology: projects ai, projects flutter",
+      "open": "open a project or page: open geotrack, open about",
+      "skills": "what I work with",
+      "cv": "open my CV: cv en, cv tr",
+      "contact": "ways to reach me",
+      "theme": "switch the theme: theme dark, theme light",
+      "lang": "switch the language: lang en, lang tr",
+      "grid": "show or hide the layout grid",
+      "clear": "clear the screen",
+      "exit": "close the terminal"
+    },
+    "unknown": "Command not found: {word}",
+    "unknownPage": "No such project or page: {word}",
+    "didYouMean": "Did you mean {guess}?",
+    "noProjects": "No project matches {query}.",
+    "facets": "Fields: {list}",
+    "openHint": "Click a project, or type open <name>.",
+    "openUsage": "Usage: open <project or page>, for example open geotrack",
+    "langUsage": "Usage: {command} en or {command} tr",
+    "themeUsage": "Usage: theme dark or theme light",
+    "themeDark": "Dark theme on.",
+    "themeLight": "Light theme on.",
+    "cvOpening": "Opening the CV in a new tab. If nothing happens, use this link.",
+    "contactForm": "Or use the contact form",
+    "grid": "Layout grid toggled.",
+    "sudo": "Permission granted. Taking you to the contact form."
   }
 }

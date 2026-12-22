@@ -78,6 +78,27 @@
   body[data-cursor="custom"] * {
     cursor: none;
   }
+  /* The custom cursor lives in the page, a modal dialog in the top layer above it: use the native cursor there. */
+  body[data-cursor="custom"] dialog,
+  body[data-cursor="custom"] dialog * {
+    cursor: auto;
+  }
+  /* Layout grid, toggled by the terminal's `grid` command: 4 columns, 12 from md up. */
+  html[data-grid] body::after {
+    content: "";
+    position: fixed;
+    inset: 0 1rem;
+    z-index: 30;
+    pointer-events: none;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
+  }
+  @media (min-width: 48rem) {
+    html[data-grid] body::after {
+      inset-inline: 1.5rem;
+      background-size: calc(100% / 12) 100%;
+    }
+  }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;

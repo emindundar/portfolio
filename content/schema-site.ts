@@ -34,6 +34,13 @@ export const servicesSchema = s.object({
   tr: localized,
 });
 
+export const skillsSchema = s.object({
+  en: localized,
+  tr: localized,
+  // A technology name is the same in both locales; anything else is an { en, tr } pair.
+  items: s.array(s.union([s.string().min(1), s.object({ en: s.string().min(1), tr: s.string().min(1) })])).min(1),
+});
+
 export const eventsSchema = s.object({
   slug: s.string().regex(/^[a-z0-9-]+$/),
   date: s.string().regex(FULL_DATE),

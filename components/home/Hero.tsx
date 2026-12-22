@@ -12,7 +12,7 @@ export async function Hero() {
         <HeroShaderLoader />
       </div>
       <p className="mb-6 font-mono text-sm uppercase tracking-wide text-muted">{t("eyebrow")}</p>
-      <SplitReveal as="h1" className="max-w-[14ch] font-display text-[clamp(3rem,12vw,11rem)] leading-[0.95] tracking-tight">
+      <SplitReveal as="h1" className="max-w-[18ch] font-display text-[clamp(2.75rem,8.5vw,8.5rem)] leading-[0.95] tracking-tight">
         {t("headline")}
       </SplitReveal>
       <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
