@@ -27,12 +27,23 @@ export function createDivePainter(canvas: HTMLCanvasElement) {
   if (!context) return null;
   const ctx = context;
   const sheets: Partial<Record<SheetName, HTMLImageElement>> = {};
+  /** One small frame that stands in for any pose whose sheet is still on its way. */
+  let still: HTMLImageElement | null = null;
   let w = 0;
   let h = 0;
   let layout: Layout = layoutOf(1, 1, 0);
 
   /** First what the first screen needs, then the rest in the order of the story. */
   function load(onLoad: () => void) {
+    const first = new Image();
+    first.src = "/media/dive/still.webp";
+    first.decode().then(
+      () => {
+        still = first;
+        onLoad();
+      },
+      () => {},
+    );
     for (const name of ["high", "low", "props", "give", "gaze", "eye", "cheer"] as const) {
       const img = new Image();
       img.src = `/media/dive/${name}.webp`;
@@ -58,7 +69,11 @@ export function createDivePainter(canvas: HTMLCanvasElement) {
 
   function sprite(name: SheetName, frame: number, x: number, y: number, size: number, alpha = 1) {
     const img = sheets[name];
-    if (!img || alpha <= 0) return;
+    if (alpha <= 0) return;
+    if (!img) {
+      if (still && name !== "props" && name !== "eye") ctx.drawImage(still, x - size / 2, y - size / 2, size, size);
+      return;
+    }
     const r = frameRect(name, frame);
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, r.x, r.y, r.size, r.size, x - size / 2, y - size / 2, size, size);

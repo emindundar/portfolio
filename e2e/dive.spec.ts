@@ -48,6 +48,22 @@ test.describe("dive scene", () => {
     await expect.poll(() => sprites.length).toBeGreaterThan(0);
   });
 
+  test("Pilo is there before its animation has loaded", async ({ page }) => {
+    await page.route(/\/media\/dive\/(?!still)/, (route) => route.abort());
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/en");
+    await scrollTo(page, 0.2);
+    // Pilo's skin is the only strongly yellow thing on the stage.
+    const yellow = () =>
+      scene(page).locator("canvas").evaluate((c: HTMLCanvasElement) => {
+        const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4 * 97) if (d[i]! > 220 && d[i + 1]! > 170 && d[i + 2]! < 140) n++;
+        return n;
+      });
+    await expect.poll(yellow).toBeGreaterThan(50);
+  });
+
   test("the skip link jumps past the scene", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/en");
