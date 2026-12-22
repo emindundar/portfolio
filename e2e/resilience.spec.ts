@@ -5,7 +5,7 @@ import { hasHardwareGL } from "./helpers/gl";
 // the page must keep its static content and never fall into an error screen.
 // Chunk file names are content hashes, so the failing chunk is located by its body, not its name.
 
-const HEADLINE = "I build products end to end.";
+const HEADLINE = "Software consultant, mobile and web developer.";
 
 /** Script URLs that are not in the server HTML, i.e. chunks loaded lazily after hydration. */
 async function lazyChunks(browser: Browser): Promise<string[]> {
@@ -58,7 +58,7 @@ async function expectStaticHome(page: Page, errors: string[]) {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("#__next_error__")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /explore work/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /view projects/i })).toBeVisible();
   expect(errors).toEqual([]);
 }
 
@@ -92,7 +92,7 @@ test.describe("motion chunk failure", () => {
     const { ctx, page, errors } = await openWithout(browser, shader);
     await expectStaticHome(page, errors);
     await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator("canvas:not([data-dive-canvas])")).toHaveCount(0);
     await ctx.close();
   });
 });

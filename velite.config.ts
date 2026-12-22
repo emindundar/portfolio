@@ -1,6 +1,6 @@
 import { defineConfig, defineCollection, s } from "velite";
 import { projectMetaSchema } from "./content/schema";
-import { timelineSchema, servicesSchema, eventsSchema, nowSchema } from "./content/schema-site";
+import { timelineSchema, servicesSchema, eventsSchema, nowSchema, skillsSchema } from "./content/schema-site";
 
 const projectMeta = defineCollection({
   name: "ProjectMeta",
@@ -47,6 +47,8 @@ const events = defineCollection({
   schema: eventsSchema,
 });
 
+const skills = defineCollection({ name: "Skill", pattern: "skills.json", schema: skillsSchema });
+
 const now = defineCollection({ name: "Now", pattern: "now.json", schema: nowSchema, single: true });
 
 export default defineConfig({
@@ -58,5 +60,5 @@ export default defineConfig({
     name: "[name]-[hash:6].[ext]",
     clean: true,
   },
-  collections: { projectMeta, projectContent, timeline, services, events, now },
+  collections: { projectMeta, projectContent, timeline, services, events, now, skills },
 });

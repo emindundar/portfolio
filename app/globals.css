@@ -60,6 +60,16 @@
 
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
+/* Home page dive scene (components/home/AppDive.tsx). Pure CSS decides the layout, so the tall scroll track exists
+   from the first paint (no shift at hydration). `data-dive="off"` = the chunk failed. Keep in step with DIVE_QUERY in lib/dive.ts. */
+@custom-variant dive {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+    &:where([data-dive=""], [data-dive=""] *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     background-color: var(--bg);
@@ -77,6 +87,27 @@
   body[data-cursor="custom"],
   body[data-cursor="custom"] * {
     cursor: none;
+  }
+  /* The custom cursor lives in the page, a modal dialog in the top layer above it: use the native cursor there. */
+  body[data-cursor="custom"] dialog,
+  body[data-cursor="custom"] dialog * {
+    cursor: auto;
+  }
+  /* Layout grid, toggled by the terminal's `grid` command: 4 columns, 12 from md up. */
+  html[data-grid] body::after {
+    content: "";
+    position: fixed;
+    inset: 0 1rem;
+    z-index: 30;
+    pointer-events: none;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%;
+  }
+  @media (min-width: 48rem) {
+    html[data-grid] body::after {
+      inset-inline: 1.5rem;
+      background-size: calc(100% / 12) 100%;
+    }
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -142,6 +173,23 @@
     font-family: var(--font-mono);
     font-size: 0.875em;
   }
+}
+
+/* The dive scene shows the night sky of the app in both themes: its text takes the app's night colours meanwhile. */
+[data-dive-stage] {
+  transition: color 300ms;
+}
+[data-dive-text] {
+  transition: opacity 300ms;
+}
+/* Nothing in the way of the camera move into the eye, except for keyboard users. */
+[data-dive-step="none"] [data-dive-text]:not(:focus-within) {
+  opacity: 0;
+}
+[data-dive-stage][data-night] {
+  --bg: #1d1841;
+  --fg: #efecfa;
+  --accent: #f4c176;
 }
 
 /* View transitions (React <ViewTransition>, Next.js guide). Clicks pass through the overlay while one runs. */

@@ -21,6 +21,21 @@ export function applyThemeFromCookie(cookieName: string): void {
   }
 }
 
+/** Fired on `window` after applyTheme, so every theme control shows the same state. */
+export const THEME_EVENT = "themechange";
+
+export function currentTheme(): Theme {
+  const attr = parseTheme(document.documentElement.getAttribute("data-theme"));
+  if (attr) return attr;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+export function applyTheme(theme: Theme): void {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.cookie = themeCookieString(theme);
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+
 export function themeCookieString(t: Theme): string {
   return `${THEME_COOKIE}=${t}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }

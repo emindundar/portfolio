@@ -12,7 +12,7 @@ test.describe("custom cursor", () => {
     await expect(page.locator("[data-cursor-root]")).toHaveCount(1);
     await expect(page.locator("body")).toHaveAttribute("data-cursor", "custom");
     // Moving onto a link scales the ring; GSAP must not warn about an unset starting scale.
-    const link = page.getByRole("link", { name: /explore work/i });
+    const link = page.getByRole("link", { name: /view projects/i });
     await page.mouse.move(5, 300);
     await link.hover();
     await expect
@@ -33,7 +33,7 @@ test.describe("custom cursor", () => {
     test.skip(!isMobile, "touch only");
     await page.goto("/en");
     await expect(page.locator("body")).toHaveAttribute("data-cursor", "native");
-    const cta = page.getByRole("link", { name: /explore work/i });
+    const cta = page.getByRole("link", { name: /view projects/i });
     expect(await cta.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
     await cta.tap();
     await expect(page).toHaveURL(/\/en\/work$/);

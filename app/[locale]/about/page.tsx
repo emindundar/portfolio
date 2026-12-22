@@ -8,6 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DownloadButton } from "@/components/ui/Button";
 import { SectionReveal } from "@/components/motion/SectionReveal";
 import { AboutHero } from "@/components/about/AboutHero";
+import { Skills } from "@/components/about/Skills";
 import { Timeline } from "@/components/about/Timeline";
 import { HowIWork } from "@/components/about/HowIWork";
 import { EventsStrip } from "@/components/about/EventsStrip";
@@ -39,19 +40,23 @@ export default async function AboutPage({ params }: Props) {
         <SectionReveal><Timeline locale={locale} present={t("present")} /></SectionReveal>
       </section>
       <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="02" title={t("howHeading")} />
+        <SectionHeader number="02" title={t("skillsHeading")} />
+        <SectionReveal><Skills locale={locale} /></SectionReveal>
+      </section>
+      <section className="px-4 py-12 md:px-6">
+        <SectionHeader number="03" title={t("howHeading")} />
         <SectionReveal><HowIWork /></SectionReveal>
       </section>
       <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="03" title={t("eventsHeading")} />
+        <SectionHeader number="04" title={t("eventsHeading")} />
         <SectionReveal><EventsStrip locale={locale} /></SectionReveal>
       </section>
       <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="04" title={t("certsHeading")} />
+        <SectionHeader number="05" title={t("certsHeading")} />
         <SectionReveal><Certificates locale={locale} /></SectionReveal>
       </section>
       <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="05" title={t("cvHeading")} />
+        <SectionHeader number="06" title={t("cvHeading")} />
         <SectionReveal className="flex flex-wrap gap-4">
           <div data-reveal><DownloadButton href="/cv/Emin_Dundar_CV_en.pdf">{t("cvDownloadEn")}</DownloadButton></div>
           <div data-reveal><DownloadButton href="/cv/Emin_Dundar_CV_tr.pdf">{t("cvDownloadTr")}</DownloadButton></div>

@@ -57,6 +57,6 @@ test.describe("locale routing", () => {
     await page.goto("/en");
     await page.getByRole("link", { name: "[tr]" }).click();
     await expect(page).toHaveURL(/\/tr$/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Ürünü uçtan uca");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Yazılım danışmanı");
   });
 });

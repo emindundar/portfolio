@@ -13,6 +13,9 @@ pnpm build && pnpm e2e && pnpm lhci
 ## Pages
 `/` home, `/work` (filterable list), `/work/[slug]` case studies, `/about`, `/services`, `/contact`, `/colophon`, `/[locale]/cv` (redirect to the PDF). All under `/en` and `/tr`.
 
+## Terminal
+`[>_]` in the header or Ctrl/⌘+K opens a command line for the site: `help`, `projects flutter`, `open geotrack`, `skills`, `cv tr`, `theme light`, `lang tr`, `grid`. Commands live in `lib/terminal.ts`.
+
 ## Add a project
 1. `content/projects/<slug>.meta.json`: `slug`, `facets` (1-3 from `content/facet-list.ts`), `stack`, `year`, `role`, `order`, optional `featured`, `cover`, `gallery`, `client` and `credits` (both `{ "en": …, "tr": … }`), `links`. Schema: `content/schema.ts`.
 2. `content/projects/<slug>.en.mdx` and `<slug>.tr.mdx`, each with the five fixed `##` headings, 180-350 words, one `<FlowDiagram label="…" steps={[…]} />` (3-6 steps) in the Architecture/Mimari section, claims verifiable in the repo.

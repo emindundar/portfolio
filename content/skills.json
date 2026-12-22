@@ -1,0 +1,16 @@
+[
+  { "en": { "title": "Mobile" }, "tr": { "title": "Mobil" }, "items": ["Dart", "Flutter", "Riverpod", "MVVM", "Clean Architecture"] },
+  { "en": { "title": "Web" }, "tr": { "title": "Web" }, "items": ["JavaScript", "TypeScript", "React.js", "Next.js", "Tailwind CSS", "Bootstrap", "HTML", "CSS"] },
+  { "en": { "title": "Back end & data" }, "tr": { "title": "Backend ve veri" }, "items": ["Node.js", "REST API", "SQL", "Firebase", "Docker"] },
+  { "en": { "title": "Tools" }, "tr": { "title": "Araçlar" }, "items": ["Git", "GitHub", "Postman", "Claude Code"] },
+  {
+    "en": { "title": "Consulting" },
+    "tr": { "title": "Danışmanlık" },
+    "items": [
+      { "en": "ERP integration", "tr": "ERP entegrasyonu" },
+      { "en": "Data migration", "tr": "Veri taşıma" },
+      { "en": "Process automation", "tr": "Süreç otomasyonu" },
+      { "en": "User training", "tr": "Kullanıcı eğitimi" }
+    ]
+  }
+]

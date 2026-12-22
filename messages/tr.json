@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Emin Dündar — Mobil, Web, Backend ve AI",
-    "description": "Ürünü uçtan uca kurarım: mobil uygulama, web, backend ve AI entegrasyonları."
+    "title": "Emin Dündar — Yazılım Danışmanı, Mobil ve Web Geliştirici",
+    "description": "İstanbul'da yazılım danışmanı. Flutter mobil uygulamalar, Next.js web projeleri, Node.js servisler; ERP, NIR ve yapay zekâ entegrasyonları."
   },
   "Nav": {
     "home": "Ana sayfa",
@@ -21,10 +21,10 @@
     "allWork": "Tüm işler"
   },
   "Hero": {
-    "eyebrow": "Mobil · Web · Backend · AI — İstanbul",
-    "headline": "Ürünü uçtan uca kurarım.",
-    "sub": "Flutter uygulamaları, Next.js web, Node backend ve AI entegrasyonları; tek sistem olarak teslim.",
-    "cta": "İşleri keşfet",
+    "eyebrow": "Emin Dündar — İstanbul, Türkiye",
+    "headline": "Yazılım danışmanı, mobil ve web geliştirici.",
+    "sub": "Flutter ile mobil uygulamalar, Next.js ile web projeleri, Node.js ile servisler geliştiriyorum. Feedback Yazılım'da ERP ve NIR entegrasyonları, SQL veri taşıma ve süreç otomasyonu üzerinde çalışıyorum.",
+    "cta": "Projeleri incele",
     "scroll": "Kaydır"
   },
   "Capabilities": {
@@ -38,12 +38,12 @@
   },
   "AboutTeaser": {
     "heading": "Hakkımda",
-    "body": "Yönetim Bilişim Sistemleri mezunu (Pamukkale, 2025). Alışkanlıktan mobil, ihtiyaçtan full-stack: uygulamayı, API'yi ve arkasındaki veriyi ben üstlenirim. Şu an bir yem sektörü yazılım danışmanlığında ERP ve NIR entegrasyonları ile Claude destekli otomasyon geliştiriyorum.",
+    "body": "Pamukkale Üniversitesi Yönetim Bilişim Sistemleri mezunuyum (2025). Feedback Yazılım'da yazılım danışmanı olarak yem formülasyon yazılımını devreye alıyor, müşterilerin Excel kayıtlarını SQL'e taşıyor, NIR cihazları ve ERP sistemleriyle entegrasyonlar geliştiriyorum. Bunun yanında mobil ve web uygulamalarını backend'leriyle birlikte geliştiriyorum.",
     "more": "Devamı"
   },
   "Cta": {
-    "eyebrow": "Yeni projelere açığım",
-    "heading": "Birlikte bir şey kuralım.",
+    "eyebrow": "İş teklifi ve projelere açığım",
+    "heading": "İş teklifi veya projeniz için bana yazın.",
     "button": "İletişime geç"
   },
   "NotFound": {
@@ -99,25 +99,26 @@
   },
   "About": {
     "title": "Hakkımda",
-    "description": "Kimim, nerelerde çalıştım, neler öğrendim.",
-    "intro": "Ben Emin — mobil uygulamalar, web ürünleri ve arkalarındaki backend'leri geliştiren bir Yönetim Bilişim Sistemleri mezunuyum; AI'ı iş akışına bağlamak da alışkanlığım. İstanbul'dayım.",
+    "description": "Yazılım danışmanı ve geliştirici Emin Dündar: iş geçmişi, beceriler, sertifikalar ve özgeçmiş.",
+    "intro": "İstanbul'da yaşayan bir yazılım danışmanı ve geliştiriciyim; Yönetim Bilişim Sistemleri lisans mezunuyum. İhtiyaç analizi, geliştirme, veri taşıma, entegrasyon ve kullanıcı eğitimi alanlarında çalışıyorum.",
     "timelineHeading": "Zaman çizelgesi",
     "certsHeading": "Sertifikalar",
     "howHeading": "Nasıl çalışırım",
-    "how1": "Önce spec. Koddan önce problemi yazıya dökerim.",
-    "how2": "Uçtan uca. Uygulama, API ve veri tek bir sistemdir.",
-    "how3": "AI bir araç, kısayol değil. Üretilen her satır gözden geçirilir ve test edilir.",
-    "how4": "Küçük adımlarla yayınla, ölç, iyileştir.",
+    "how1": "Önce gereksinimler: kapsam, kullanıcılar ve veri, geliştirme başlamadan yazıya dökülür.",
+    "how2": "Uygulama, API ve veri modeli birlikte tasarlanır.",
+    "how3": "Yapay zekâ araçları işi hızlandırır; üretilen her satır yayından önce incelenir ve test edilir.",
+    "how4": "Teslimat küçük sürümlerle yapılır, ardından kullanıcı eğitimi ve destek gelir.",
     "eventsHeading": "Topluluk ve etkinlikler",
     "cvHeading": "Özgeçmiş",
     "cvDownloadEn": "Özgeçmişi indir (EN)",
     "cvDownloadTr": "Özgeçmişi indir (TR)",
-    "present": "Günümüz"
+    "present": "Günümüz",
+    "skillsHeading": "Beceriler"
   },
   "Services": {
     "title": "Hizmetler",
-    "description": "Müşterilerim için neler geliştiriyorum.",
-    "intro": "Freelance ve proje bazlı işlere açığım. İyi yaptığım dört şey:",
+    "description": "Proje bazlı mobil, web, yapay zekâ ve ERP hizmetleri.",
+    "intro": "Dört alanda freelance ve proje bazlı iş alıyorum. Her biri ilgili vaka çalışmasına bağlanır.",
     "cta": "Proje başlat",
     "seeCase": "İlgili çalışmayı incele"
   },
@@ -177,5 +178,69 @@
     "lastPush": "Son push",
     "commits": "Son 30 günde {count, plural, =0 {herkese açık commit yok} other {# herkese açık commit}}",
     "source": "GitHub'dan"
+  },
+  "Terminal": {
+    "title": "terminal",
+    "open": "Terminali aç",
+    "close": "kapat",
+    "output": "Terminal çıktısı",
+    "input": "Komut",
+    "placeholder": "help",
+    "shortcuts": "Hızlı komutlar",
+    "welcome": "Bu siteyi komut satırından gezin. help yazın ya da aşağıdaki komutlardan birine dokunun.",
+    "keys": "Tab tamamlar, ↑ ↓ geçmişte gezer, Esc kapatır, Ctrl/⌘+K açar.",
+    "help": {
+      "help": "komutları listeler",
+      "whoami": "kısaca ben kimim",
+      "projects": "projeleri listeler; alana ya da teknolojiye göre süzer: projects ai, projects flutter",
+      "open": "bir projeyi ya da sayfayı açar: open geotrack, open about",
+      "skills": "kullandığım teknolojiler",
+      "cv": "özgeçmişimi açar: cv en, cv tr",
+      "contact": "bana ulaşma yolları",
+      "theme": "temayı değiştirir: theme dark, theme light",
+      "lang": "dili değiştirir: lang en, lang tr",
+      "grid": "sayfa ızgarasını gösterir ya da gizler",
+      "clear": "ekranı temizler",
+      "exit": "terminali kapatır"
+    },
+    "unknown": "Komut bulunamadı: {word}",
+    "unknownPage": "Böyle bir proje ya da sayfa yok: {word}",
+    "didYouMean": "Bunu mu demek istediniz: {guess}",
+    "noProjects": "{query} ile eşleşen proje yok.",
+    "facets": "Alanlar: {list}",
+    "openHint": "Bir projeye tıklayın ya da open <ad> yazın.",
+    "openUsage": "Kullanım: open <proje ya da sayfa>, örneğin open geotrack",
+    "langUsage": "Kullanım: {command} en ya da {command} tr",
+    "themeUsage": "Kullanım: theme dark ya da theme light",
+    "themeDark": "Koyu tema açıldı.",
+    "themeLight": "Açık tema açıldı.",
+    "cvOpening": "Özgeçmiş yeni sekmede açılıyor. Açılmazsa bu bağlantıyı kullanın.",
+    "contactForm": "Ya da iletişim formunu kullanın",
+    "grid": "Sayfa ızgarası değiştirildi.",
+    "sudo": "Yetki verildi. İletişim formuna gidiyorsunuz."
+  },
+  "Dive": {
+    "title": "Geliştirme aşamasında: Astro",
+    "intro": "Uygulamanın içine girmek için aşağı kaydırın.",
+    "alt": "Astro uygulamasının yuvarlak sarı maskotu Pilo, belinde kırmızı çemberle el sallıyor",
+    "outro": "Astro, Flutter ile geliştirdiğim günlük kart uygulaması. 3B karakterler Blender ile hazırlandı.",
+    "cta": "Çalışmayı incele",
+    "skip": "Animasyonu geç",
+    "energy": {
+      "title": "Enerji",
+      "body": "Kullanıcı, Pilo'nun çemberindeki boncuğu kaydırarak günün enerjisini seçiyor. Öğüdü bu seçim belirliyor."
+    },
+    "topic": {
+      "title": "Konu",
+      "body": "Doğum haritasını sunucu olmadan telefon hesaplıyor. Ay'ın bulunduğu ev, on iki konudan birini seçiyor."
+    },
+    "advice": {
+      "title": "Öğüt",
+      "body": "216 öğüdün tamamı önceden yazıldı. Uygulama metin üretmiyor."
+    },
+    "sky": {
+      "title": "Gökyüzü",
+      "body": "Cevap verilen her gün bir yıldız oluyor, yedi yıldız bir şekil çiziyor. Kayıtlar telefonda kalıyor."
+    }
   }
 }

@@ -142,12 +142,12 @@ test.describe("/work/[slug]", () => {
     await expect(page.locator("[data-case-credits]")).toContainText("Assoc. Prof. Ömer Güleç");
   });
 
-  test("client is localized on kipgoz", async ({ page }) => {
+  test("kipgoz is a credited team project without a client", async ({ page }) => {
     await page.goto("/tr/work/kipgoz");
-    await expect(page.locator("[data-case-aside]").getByRole("heading", { name: "Müşteri" })).toBeVisible();
-    await expect(page.locator("[data-case-client]")).toHaveText("Bir özel eğitim kurumu");
+    await expect(page.locator("[data-case-credits]")).toHaveText("TÜBİTAK 1812 BiGG ekip projesi; yazılım koordinatörü");
+    await expect(page.locator("[data-case-client]")).toHaveCount(0);
     await page.goto("/en/work/kipgoz");
-    await expect(page.locator("[data-case-client]")).toHaveText("A special-education institution");
+    await expect(page.locator("[data-case-credits]")).toHaveText("TÜBİTAK 1812 BiGG team project; software coordinator");
   });
 
   test("narrow image cover is never upscaled", async ({ page }) => {

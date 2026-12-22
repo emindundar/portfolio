@@ -1,11 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Terminal } from "@/components/terminal/Terminal";
 import { LangToggle } from "./LangToggle";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 export async function Nav() {
   const t = await getTranslations("Nav");
+  const locale = await getLocale();
   const items = [
     { href: "/", label: t("home"), hideOnMobile: true },
     { href: "/work", label: t("work") },
@@ -30,9 +32,10 @@ export async function Nav() {
       >
         <NavLinks items={items} />
       </nav>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         <LangToggle />
         <ThemeToggle />
+        <Terminal key={locale} locale={locale} />
       </div>
     </header>
   );

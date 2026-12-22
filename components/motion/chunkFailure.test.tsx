@@ -12,6 +12,9 @@ vi.mock("./SectionReveal.impl", () => {
 vi.mock("./Magnetic.impl", () => {
   throw new Error("chunk load failed");
 });
+vi.mock("./DiveScene.impl", () => {
+  throw new Error("chunk load failed");
+});
 vi.mock("./WorkFlip.impl", () => {
   throw new Error("chunk load failed");
 });
@@ -20,6 +23,7 @@ import { SplitReveal } from "./SplitReveal";
 import { SectionReveal } from "./SectionReveal";
 import { Magnetic } from "./Magnetic";
 import { WorkFlip } from "./WorkFlip";
+import { DiveScene } from "./DiveScene";
 
 describe("motion wrappers when the lazy chunk fails", () => {
   it("keep rendering the static content instead of throwing", async () => {
@@ -62,5 +66,21 @@ describe("motion wrappers when the lazy chunk fails", () => {
       </>,
     );
     expect(list).toHaveAttribute("data-work-ready", "all");
+  });
+
+  it("DiveScene switches its tall scroll track off", async () => {
+    // jsdom has no IntersectionObserver: report the scene as near at once.
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private cb: (entries: { isIntersecting: boolean }[]) => void) {}
+      observe() {
+        this.cb([{ isIntersecting: true }]);
+      }
+      disconnect() {}
+    });
+    const { container } = render(<DiveScene labelledBy="t"><h2 id="t">Scene</h2></DiveScene>);
+    window.dispatchEvent(new Event("scroll"));
+    await vi.waitFor(() => expect(container.querySelector("section")).toHaveAttribute("data-dive", "off"));
+    expect(screen.getByRole("heading", { name: "Scene" })).toBeInTheDocument();
+    vi.unstubAllGlobals();
   });
 });

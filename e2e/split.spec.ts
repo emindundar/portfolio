@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const HEADLINE = "I build products end to end.";
+const HEADLINE = "Software consultant, mobile and web developer.";
 
 test.describe("SplitReveal hero headline", () => {
   test("motion allowed: h1 is split into masked, aria-hidden lines with a full aria-label", async ({ page }) => {

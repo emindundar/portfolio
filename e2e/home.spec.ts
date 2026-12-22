@@ -4,9 +4,9 @@ test.describe("home page", () => {
   test("hero headline is in the server HTML and accessible", async ({ page }) => {
     const res = await page.request.get("/en");
     const html = await res.text();
-    expect(html).toContain("I build products end to end.");
+    expect(html).toContain("Software consultant, mobile and web developer.");
     await page.goto("/en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("I build products end to end.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Software consultant, mobile and web developer.");
   });
 
   test("capabilities grid shows five facets with counts", async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe("home page", () => {
     test.skip(isMobile, "keyboard on desktop");
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("data-motion", /reduced|full/);
-    const cta = page.getByRole("link", { name: /explore work/i });
+    const cta = page.getByRole("link", { name: /view projects/i });
     const isFocused = () => cta.evaluate((el) => el === document.activeElement);
     for (let i = 0; i < 20 && !(await isFocused()); i++) await page.keyboard.press("Tab");
     await expect(cta).toBeFocused();
@@ -76,7 +76,7 @@ test.describe("home page", () => {
 
   test("turkish home renders translated sections", async ({ page }) => {
     await page.goto("/tr");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Ürünü uçtan uca kurarım.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Yazılım danışmanı, mobil ve web geliştirici.");
     await expect(page.getByText("Yetkinlikler")).toBeVisible();
     await expect(page.getByTestId("capability").first()).toContainText("5 proje");
     await expect(page.getByTestId("project")).toHaveCount(4);
