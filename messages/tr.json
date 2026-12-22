@@ -218,5 +218,29 @@
     "contactForm": "Ya da iletişim formunu kullanın",
     "grid": "Sayfa ızgarası değiştirildi.",
     "sudo": "Yetki verildi. İletişim formuna gidiyorsunuz."
+  },
+  "Dive": {
+    "title": "Geliştirme aşamasında: Astro",
+    "intro": "Uygulamanın içine girmek için aşağı kaydırın.",
+    "alt": "Astro uygulamasının yuvarlak sarı maskotu Pilo, belinde kırmızı çemberle el sallıyor",
+    "outro": "Astro, Flutter ile geliştirdiğim günlük kart uygulaması. 3B karakterler Blender ile hazırlandı.",
+    "cta": "Çalışmayı incele",
+    "skip": "Animasyonu geç",
+    "energy": {
+      "title": "Enerji",
+      "body": "Kullanıcı, Pilo'nun çemberindeki boncuğu kaydırarak günün enerjisini seçiyor. Öğüdü bu seçim belirliyor."
+    },
+    "topic": {
+      "title": "Konu",
+      "body": "Doğum haritasını sunucu olmadan telefon hesaplıyor. Ay'ın bulunduğu ev, on iki konudan birini seçiyor."
+    },
+    "advice": {
+      "title": "Öğüt",
+      "body": "216 öğüdün tamamı önceden yazıldı. Uygulama metin üretmiyor."
+    },
+    "sky": {
+      "title": "Gökyüzü",
+      "body": "Cevap verilen her gün bir yıldız oluyor, yedi yıldız bir şekil çiziyor. Kayıtlar telefonda kalıyor."
+    }
   }
 }

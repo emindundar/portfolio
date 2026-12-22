@@ -19,7 +19,7 @@ test.describe("hero shader", () => {
       // Software GL (CI runners, GPU-less VMs) counts as unsupported: the loader keeps the poster.
       test.info().annotations.push({ type: "note", description: "software GL → poster path" });
       await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
-      await expect(page.locator("canvas")).toHaveCount(0);
+      await expect(page.locator("canvas:not([data-dive-canvas])")).toHaveCount(0);
       expect(errors).toEqual([]);
       return;
     }
@@ -53,7 +53,7 @@ test.describe("hero shader", () => {
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
     // Yükleyici karar verdi: kalıcı poster ("pending"/"loading" değil)
     await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
-    await expect.poll(async () => page.locator("canvas").count(), { timeout: 1500 }).toBe(0);
+    await expect.poll(async () => page.locator("canvas:not([data-dive-canvas])").count(), { timeout: 1500 }).toBe(0);
     await expect(page.locator("[data-hero-poster]")).toHaveCount(1);
     await expect(page.locator("[data-shader]")).toHaveCount(0);
     expect(errors).toEqual([]);
@@ -81,7 +81,7 @@ test.describe("hero shader", () => {
     await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
     await expect(page.locator("[data-hero-poster]")).toHaveCount(1);
     await expect(page.locator("[data-shader]")).toHaveCount(0);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator("canvas:not([data-dive-canvas])")).toHaveCount(0);
     expect(errors).toEqual([]);
     await ctx.close();
   });

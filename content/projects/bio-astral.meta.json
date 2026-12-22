@@ -1,11 +1,12 @@
 {
   "slug": "bio-astral",
   "facets": ["mobile", "backend"],
-  "stack": ["Flutter", "Riverpod", "Node.js", "TypeScript", "Express", "Docker", "Swiss Ephemeris"],
+  "stack": ["Flutter", "Riverpod", "Blender", "Python", "Node.js", "TypeScript", "Docker"],
   "year": 2026,
   "role": "solo",
   "featured": false,
   "order": 5,
+  "cover": { "type": "image", "src": "/media/bio-astral/cover", "frame": "none" },
   "links": {
     "repo": [
       "https://github.com/emindundar/astro-biometric-life-radar",

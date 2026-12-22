@@ -218,5 +218,29 @@
     "contactForm": "Or use the contact form",
     "grid": "Layout grid toggled.",
     "sudo": "Permission granted. Taking you to the contact form."
+  },
+  "Dive": {
+    "title": "In development: Astro",
+    "intro": "Scroll down to enter the app.",
+    "alt": "Pilo, the round yellow mascot of the Astro app, waves with a red hoop around its waist",
+    "outro": "Astro is a daily card app I am developing with Flutter. The 3D characters are made in Blender.",
+    "cta": "Read the case study",
+    "skip": "Skip the animation",
+    "energy": {
+      "title": "Energy",
+      "body": "The user moves the bead on Pilo's hoop to choose the energy of the day. The choice selects the advice."
+    },
+    "topic": {
+      "title": "Topic",
+      "body": "The phone calculates the birth chart without a server. The house the Moon is in selects one of twelve topics."
+    },
+    "advice": {
+      "title": "Advice",
+      "body": "All 216 pieces of advice are written in advance. The app does not generate text."
+    },
+    "sky": {
+      "title": "Sky",
+      "body": "Every answered day becomes a star and seven stars draw a figure. The records stay on the phone."
+    }
   }
 }

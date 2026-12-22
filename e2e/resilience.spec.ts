@@ -92,7 +92,7 @@ test.describe("motion chunk failure", () => {
     const { ctx, page, errors } = await openWithout(browser, shader);
     await expectStaticHome(page, errors);
     await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator("canvas:not([data-dive-canvas])")).toHaveCount(0);
     await ctx.close();
   });
 });

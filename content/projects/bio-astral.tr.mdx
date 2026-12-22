@@ -1,30 +1,31 @@
 ---
-title: Bio-Astral — Doğum Haritası Sunucuda, Biyometri Tek Arayüz Arkasında
-summary: Doğum haritasını uyku ve stres verisiyle yan yana getiren bir uygulama. Swiss Ephemeris Docker'daki bir Node servisinde çalışıyor; biyometrik verinin kaynağını bir repository arayüzü gizliyor.
+title: Astro — Haritayı Telefonda Hesaplayan, 3B Karakterli Günlük Kart Uygulaması
+summary: Kullanıcının enerjisini doğum haritasıyla tek bir günlük kartta birleştiren Flutter uygulaması. Harita telefonda hesaplanıyor, kayıtlar telefonda kalıyor, 3B karakter Blender ile hazırlanıyor.
 ---
 
 ## Problem
 
-Fikir günlük bir "yaşam radarı": doğum haritasını kullanıcının nasıl uyuduğu ve ne kadar stresli olduğuyla birlikte okumak. Daha başta iki engel çıktı. Gezegen konumları için Swiss Ephemeris gerekiyor; kendi veri dosyaları olan native bir kütüphane, telefon uygulamasının içine gömmek de derlemek de zahmetli. Biyometrik verinin ise tek bir kaynağı yok: bazı kullanıcıların HealthKit ya da Google Fit'i besleyen bir saati var, bazılarının hiçbir şeyi yok.
+Fikir, her sabah 20 saniye süren bir kart: bugün enerjim ne kadar ve yapabileceğim küçük bir şey ne? İlk sürüm doğum haritasını sunucuda hesaplıyordu. Bu, daha ilk ekran işe yaramadan barındırma, hesap sistemi ve doğum bilgisinin telefondan çıkması demekti. İkinci konu dildi: astroloji uygulamaları tahmin yapmaya yatkın, ben ise kimsenin incelemediği bir metin göstermek istemedim.
 
 ## Rol
 
-Flutter istemcisini de backend'i de tek başıma geliştiriyorum.
+Tek başıma geliştiriyorum: Flutter uygulaması, ilk backend ve 3B karakter ile animasyonları.
 
 ## Mimari
 
-Backend, Express üzerinde Node 20 ve TypeScript ile yazılmış bir servis; Docker Compose ile paketli. Tek endpoint olan `POST /api/v1/chart/natal` doğum tarihi ve koordinat alıyor; gezegen konumlarını, Placidus evlerini ve gezegenler arası açıları Swiss Ephemeris ile hesaplayıp döndürüyor.
+Uygulama iOS ve Android için Flutter ile yazıldı ve sunucusu yok. Gezegen konumlarını ve Placidus evlerini cihazda hesaplıyor. Kullanıcı, uygulamanın karakteri Pilo'nun çemberindeki boncuğu kaydırarak enerji seviyesini seçiyor. Başlığı ve öğüdü bu seviye, konuyu ise Ay'ın bulunduğu ev belirliyor. 216 öğüdün tamamı önceden yazıldı.
 
-İstemcide `BiometricRepository` arayüzü dört çağrı tanımlıyor: bir tarihin uyku verisi, o anki stres seviyesi, veri kaynağı olup olmadığı ve izin isteği. İki implementasyon var. Biri giyilebilir cihazlar için. Diğeri cihazı olmayanlar için: kullanıcı bir arketip kartı seçiyor, seçim bir stres skoruna karşılık geliyor.
+Cevap verilen her gün bir yıldız oluyor, yedi yıldız on iki şekilden birini çiziyor. Gökyüzü, çember ve kart hareketi Flutter'ın `CustomPainter` sınıfıyla çiziliyor. Pilo, Blender'da Python betikleriyle modelleniyor ve saydam görüntü döngüleri olarak pakete giriyor; bu sayede telefonda 3B motor çalışmıyor.
 
-<FlowDiagram label="Doğum haritası isteği" steps={["Doğum tarihi ve koordinat", "POST /api/v1/chart/natal", "Swiss Ephemeris", "Konumlar, Placidus evleri, açılar"]} />
+<FlowDiagram label="Günlük kart akışı" steps={["Çemberde enerji seçimi", "Ay'ın evi, cihazda", "Önceden yazılmış öğüt", "Cevap yıldıza dönüşür"]} />
 
 ## Kararlar
 
-- Hesaplamayı cihazda yapmak yerine sunucuya taşımak; çünkü native kütüphane ve ephemeris dosyaları uygulama paketine girmiyor, iOS ve Android de tek implementasyonu paylaşıyor.
-- Yerel kurulum yerine derleme araçları içeren Alpine imajı ve mount edilen volume'un dışında tutulan `node_modules`; çünkü native modül benim bilgisayarımın değil container'ın mimarisine göre derlenmeli.
-- Sağlık SDK'larını arayüzden çağırmak yerine repository arayüzü; çünkü saati olmayan kullanıcı da aynı ekranları farklı bir kaynakla görmeli.
+- Hesabı sunucu yerine telefonda yapmak; çünkü doğum bilgisi kullanıcıda kalıyor ve uygulama internetsiz çalışıyor.
+- Hesap paketini Swiss Ephemeris ile üretilmiş 120 haritaya karşı test etmek; çünkü paket yeni ve sürümü sabitlenmiş durumda.
+- Üretilen metin yerine önceden yazılmış metin; çünkü her cümle incelenebiliyor ve bir test yasak kelimeleri tarıyor.
+- Gerçek zamanlı 3B yerine hazır görüntü döngüleri; çünkü uygulama daha hızlı açılıyor ve daha az pil harcıyor.
 
 ## Sonuç
 
-Erken aşama: harita endpoint'i Docker'da çalışıyor, arayüz ve manuel giriş yolu hazır, giyilebilir cihaz yolu ise sağlık eklentisi bağlanana kadar bir yer tutucu. Öğrendiğim şey: arayüzü iki veri kaynağı da ortada yokken tanımlamak, önce manuel yolla ilerlememi sağladı.
+Geliştirme aşamasında, henüz mağazalarda değil. Günlük kart, gökyüzü, paylaşım, hatırlatma ve ay özeti iPhone simülatöründe çalışıyor; sırada gerçek cihaz ve Android denemeleri var. Öğrendiğim şey: sunucuyu kaldırmak gizliliği, maliyeti ve internetsiz kullanımı aynı anda sadeleştirdi.

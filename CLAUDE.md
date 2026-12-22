@@ -14,7 +14,7 @@ pnpm dev · pnpm build · pnpm lint · pnpm typecheck · pnpm test · pnpm e2e (
 - Locales: en (default), tr. Every user-facing string goes through messages/{en,tr}.json. No hardcoded UI text.
 - Pages and layouts are server components. Only `components/motion`, `components/canvas`, `components/terminal`,
   toggles, forms (`components/contact/*`, incl. the Turnstile widget), `components/layout/NavLinks` (usePathname) and `components/media/VideoCover` are `"use client"`. ESLint blocks gsap/lenis/ogl/motion imports elsewhere.
-- Tokens only: bg, surface, line, fg, muted, accent (see app/globals.css). No arbitrary colors. No border-radius. No shadows.
+- Tokens only (exception: the dive canvas and `[data-night]`): bg, surface, line, fg, muted, accent (see app/globals.css). No arbitrary colors. No border-radius. No shadows.
 - Fonts: font-display (Cabinet Grotesk), font-sans (Satoshi), font-mono (JetBrains Mono) via lib/fonts.ts.
 - Content: add a project = `content/projects/<slug>.meta.json` + `<slug>.en.mdx` + `<slug>.tr.mdx`. Schema in content/schema.ts (optional: `cover` {type,src,frame}, `gallery` [{src,alt{en,tr}}], `client` {en,tr}, `credits` {en,tr}, `links.live`).
   Missing tr falls back to en with a build warning. Invalid facet or >3 facets fails the build.
@@ -69,3 +69,5 @@ lenis autoRaf:false; gsap.ticker.add(t => lenis.raf(t*1000)); lenis.on('scroll',
 - Theme changes go through `applyTheme()` in `lib/theme.ts` (attribute + cookie + `themechange` event); never set `data-theme` directly in a component.
 - Skills: `content/skills.json` feeds the About page and the terminal; keep it in step with the CV PDFs in `public/cv/`.
 - Copy: state facts (role, technology, employer, deliverable). No slogans.
+- Dive scene (home, `components/home/AppDive.tsx`): scroll-scrubbed canvas trip into the Astro app. `lib/dive.ts` = pure timeline/geometry (edit `KEYFRAMES` to retime), `components/canvas/divePainter.ts` draws, `DiveScene.impl` wires GSAP. The CSS variant `dive:` (globals.css) and `DIVE_QUERY` must match; it needs scripting, motion and height >= 30rem, otherwise the section is a still + numbered list. Impl and sprites (~2.6 MB) load only after the first scroll, when the section is within one viewport (loading them at page load cost Lighthouse points; guarded in `e2e/dive.spec.ts`). Loops stop 4 s after the last scroll. Colours in the painter are the app's own palette, not site tokens. Hooks: `[data-dive-step]` = caption index or `none`; `data-dive="off"` = chunk failed.
+- Dive sprites: `scripts/dive/render.py` (Blender move into the eye) and `pack.py` build `public/media/dive/*.webp` from emindundar/astro-biometric-life-radar; sheet sizes must match `SHEETS`.

@@ -7,6 +7,7 @@ import { alternatesFor } from "@/lib/seo";
 import { getProjects } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { NowPanel } from "@/components/home/NowPanel";
+import { AppDive } from "@/components/home/AppDive";
 import { Capabilities } from "@/components/home/Capabilities";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { AboutTeaser } from "@/components/home/AboutTeaser";
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: Props) {
     <main>
       <Hero />
       <NowPanel locale={locale} />
+      <AppDive />
       <Capabilities projects={projects} />
       <FeaturedProjects projects={projects} />
       <AboutTeaser />

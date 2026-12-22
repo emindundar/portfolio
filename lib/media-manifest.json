@@ -1,4 +1,12 @@
 {
+  "/media/bio-astral/cover": {
+    "widths": [
+      640,
+      1280
+    ],
+    "width": 1280,
+    "height": 800
+  },
   "/media/events/devfest-denizli-25": {
     "widths": [
       640
