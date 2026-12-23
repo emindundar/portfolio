@@ -25,6 +25,18 @@ test.describe("home page", () => {
     await expect(first.getByRole("link")).toHaveAttribute("href", /\/en\/work\/geotrack$/);
   });
 
+  test("each featured project shows its cover inside the stage", async ({ page }) => {
+    await page.goto("/en");
+    const cards = page.getByTestId("project");
+    await expect(cards).toHaveCount(4);
+    for (const card of await cards.all()) {
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator("img, [data-typo-cover]")).toBeVisible();
+    }
+    const loaded = () => cards.locator("img").evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0));
+    await expect.poll(loaded).toBe(true);
+  });
+
   test("reduced motion: every revealed element is fully visible", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
