@@ -68,6 +68,16 @@ test.describe("/work", () => {
     expect(transformed).toBe(0);
   });
 
+  test("rows show their cover on a phone too, without widening the page", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/en/work");
+    for (const row of await items(page).all()) {
+      await row.scrollIntoViewIfNeeded();
+      await expect(row.locator("img, [data-typo-cover]")).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  });
+
   test("unknown facet falls back to all", async ({ page }) => {
     await page.goto("/en/work?f=blockchain");
     await expect(items(page)).toHaveCount(7);

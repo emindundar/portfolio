@@ -13,11 +13,12 @@ describe("TypoCover", () => {
     expect(container.querySelector("figcaption")?.textContent).toContain("T");
     expect(container.querySelector("[data-typo-cover]")).not.toBeNull();
   });
-  it("compact variant shows only slug and year (no repeated title or facet labels)", () => {
-    const { container } = render(<TypoCover variant="compact" slug="my-slug" year={2026} facetLabels={["AI", "Web"]} title="Long Title" />);
-    expect(screen.getByText("my-slug")).toBeTruthy();
+  it("compact variant shows only the project name and year (no slug, tagline or facet labels)", () => {
+    const { container } = render(<TypoCover variant="compact" slug="my-slug" year={2026} facetLabels={["AI", "Web"]} title="Name — Long Title" />);
+    expect(screen.getByText("Name")).toBeTruthy();
+    expect(screen.queryByText("my-slug")).toBeNull();
     expect(screen.getByText("2026")).toBeTruthy();
-    expect(screen.queryByText("Long Title")).toBeNull();
+    expect(screen.queryByText(/Long Title/)).toBeNull();
     expect(screen.queryByText("AI")).toBeNull();
     expect(container.querySelector("ul")).toBeNull();
     expect(container.querySelector('[data-typo-cover][data-variant="compact"]')).not.toBeNull();

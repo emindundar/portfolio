@@ -7,11 +7,11 @@ import { Link } from "@/i18n/navigation";
 import { MediaCover } from "@/components/media/MediaCover";
 import { WorkFlip } from "@/components/motion/WorkFlip";
 
-// The list cover is a thumbnail: MediaCover's phone frame is sized for a wide column and the browser frame's
+// The list cover is a thumbnail (below the text on a phone, beside it from `md`): MediaCover's phone frame is sized for a wide column and the browser frame's
 // poster would overflow the 12rem box, so both are scaled down here.
 const COVER_BOX =
-  "hidden h-48 flex-col justify-center overflow-hidden md:flex " +
-  "[&_[data-frame=phone]]:max-w-24 [&_[data-video-poster]]:max-h-40 [&_[data-video-poster]]:w-auto";
+  "col-start-2 mt-5 flex h-48 flex-col justify-center overflow-hidden md:col-start-auto md:mt-0 " +
+  "[&_[data-typo-cover]]:aspect-auto [&_[data-typo-cover]]:h-full max-md:[&_[data-frame=phone]]:ml-0 [&_[data-frame=phone]]:max-w-24 [&_[data-video-poster]]:max-h-40 [&_[data-video-poster]]:w-auto";
 
 // Server component. Rows keep their identity across filter changes (key = slug, no key on the list),
 // which is what lets WorkFlip animate the same DOM nodes to their new positions.
@@ -54,7 +54,7 @@ export async function WorkList({ items, facet }: { items: Project[]; facet: Face
                   </div>
                 </div>
                 <div aria-hidden="true" className={COVER_BOX}>
-                  {/* Never eager: the box is hidden on mobile and the page's LCP element is the <h1>.
+                  {/* Never eager: on a phone the first box is below the row's text, and the page's LCP element is text.
                       Same name as the hero cover on /work/[slug], so the thumbnail morphs into it. */}
                   <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
                     <MediaCover project={p} kind="list" facetLabels={labels} />

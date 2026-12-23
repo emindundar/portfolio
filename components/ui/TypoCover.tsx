@@ -10,12 +10,14 @@ export function TypoCover({
   year: number;
   facetLabels: string[];
   title: string;
-  /** "compact": thumbnail next to a row that already shows title and facets — slug and year only. */
+  /** "compact": thumbnail next to a row that already shows title and facets — name and year only. */
   variant?: "full" | "compact";
   /** Case hero: the <h1>, year and facets are already in the header right above, so hide the repeat from assistive tech. */
   decorative?: boolean;
 }) {
   if (variant === "compact") {
+    // Titles read "Name — what it is"; the row next to it carries the rest.
+    const name = title.split(" — ")[0];
     return (
       <figure
         data-typo-cover
@@ -23,7 +25,7 @@ export function TypoCover({
         className="m-0 flex aspect-[4/3] flex-col justify-between border border-line bg-surface p-4"
       >
         <span className="self-end font-mono text-xs text-muted">{year}</span>
-        <figcaption className="break-words font-mono text-xl leading-tight text-fg">{slug}</figcaption>
+        <figcaption className="break-words font-display text-2xl leading-tight text-fg">{name}</figcaption>
       </figure>
     );
   }
