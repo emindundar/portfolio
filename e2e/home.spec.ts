@@ -9,6 +9,14 @@ test.describe("home page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Emin Dündar Software consultant, mobile and web developer.");
   });
 
+  test("the code font (40 KB) is not loaded: nothing on the page uses it", async ({ page }) => {
+    await page.goto("/en");
+    await page.waitForLoadState("networkidle");
+    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status !== "unloaded").map((f) => f.family));
+    expect(loaded.some((f) => /gabarito/i.test(f))).toBe(true);
+    expect(loaded.filter((f) => /jetbrains/i.test(f))).toEqual([]);
+  });
+
   test("capabilities list shows five facets with counts", async ({ page }) => {
     await page.goto("/en");
     const cells = page.getByTestId("capability");
