@@ -135,10 +135,12 @@ test.describe("/contact", () => {
     }
   });
 
-  test("controls are square and unshadowed", async ({ page }) => {
+  test("controls are rounded and unshadowed", async ({ page }) => {
     await open(page);
     for (const el of [page.getByLabel("Name", { exact: true }), page.getByLabel("Message", { exact: true }), page.getByLabel("Budget (optional)"), page.getByRole("button", { name: "Send message" })]) {
-      expect(await el.evaluate((n) => [getComputedStyle(n).borderRadius, getComputedStyle(n).boxShadow])).toEqual(["0px", "none"]);
+      const [radius, shadow] = await el.evaluate((n) => [getComputedStyle(n).borderRadius, getComputedStyle(n).boxShadow]);
+      expect(parseFloat(radius!)).toBeGreaterThanOrEqual(16);
+      expect(shadow).toBe("none");
     }
   });
 

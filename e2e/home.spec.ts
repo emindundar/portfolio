@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 test.describe("home page", () => {
   test("hero headline is in the server HTML and accessible", async ({ page }) => {
@@ -6,10 +6,10 @@ test.describe("home page", () => {
     const html = await res.text();
     expect(html).toContain("Software consultant, mobile and web developer.");
     await page.goto("/en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Software consultant, mobile and web developer.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Emin Dündar Software consultant, mobile and web developer.");
   });
 
-  test("capabilities grid shows five facets with counts", async ({ page }) => {
+  test("capabilities list shows five facets with counts", async ({ page }) => {
     await page.goto("/en");
     const cells = page.getByTestId("capability");
     await expect(cells).toHaveCount(5);
@@ -25,40 +25,77 @@ test.describe("home page", () => {
     await expect(first.getByRole("link")).toHaveAttribute("href", /\/en\/work\/geotrack$/);
   });
 
-  test("each featured project shows its cover inside the stage", async ({ page }) => {
+  test("each featured project shows a cover or its object", async ({ page }) => {
     await page.goto("/en");
     const cards = page.getByTestId("project");
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(5);
     for (const card of await cards.all()) {
       await card.scrollIntoViewIfNeeded();
-      await expect(card.locator("img, [data-typo-cover]")).toBeVisible();
+      await expect(card.locator("img").first()).toBeVisible();
     }
     const loaded = () => cards.locator("img").evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0));
     await expect.poll(loaded).toBe(true);
   });
 
-  test("reduced motion: every revealed element is fully visible", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
+  const clay = (page: Page, slug: string) => page.getByRole("list", { name: "Projects" }).locator(`[data-clay="${slug}"]`);
+  const sheets = (page: Page) => {
+    const urls: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("-turn.webp")) urls.push(r.url());
+    });
+    return urls;
+  };
+
+  test("each project hangs in the hero as a link with its name", async ({ page, isMobile }) => {
     await page.goto("/en");
-    // The client has hydrated and decided; reveal impls never mount under reduced motion.
-    await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
-    await expect(page.locator("[data-reveal]").first()).toBeAttached();
-    expect(await page.locator("[data-reveal]").count()).toBeGreaterThan(0);
-    const hidden = await page.locator("[data-reveal]").evaluateAll((els) =>
-      els.filter((el) => Number(getComputedStyle(el).opacity) < 1).length,
-    );
-    expect(hidden).toBe(0);
+    const links = page.getByRole("list", { name: "Projects" }).getByRole("link");
+    await expect(links).toHaveCount(isMobile ? 6 : 7);
+    for (const name of ["GeoTrack", "Kipgöz", "GymAI", "Karaoke Sync", "Astro", "NotifyX"]) {
+      await expect(page.getByRole("list", { name: "Projects" }).getByRole("link", { name, exact: true })).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 
-  test("motion: below-fold reveal items start hidden and reveal on scroll", async ({ page }) => {
+  test("objects turn towards the pointer; their frames load only once it moves", async ({ page, isMobile }) => {
+    test.skip(isMobile, "mouse");
+    const urls = sheets(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/en");
-    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
-    const item = page.locator("section:last-of-type [data-reveal]").first();
-    const opacity = () => item.evaluate((el) => getComputedStyle(el).opacity);
-    await expect.poll(opacity).toBe("0");
-    await item.scrollIntoViewIfNeeded();
-    await expect.poll(opacity, { timeout: 3000 }).toBe("1");
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await page.waitForLoadState("networkidle");
+    expect(urls).toEqual([]);
+    const pilo = clay(page, "bio-astral");
+    await page.mouse.move(2, 300);
+    await expect.poll(async () => Number(await pilo.getAttribute("data-frame"))).toBeLessThan(3);
+    await page.mouse.move(page.viewportSize()!.width - 2, 300);
+    await expect.poll(async () => Number(await pilo.getAttribute("data-frame"))).toBeGreaterThan(7);
+    await expect(pilo.locator("img")).toHaveCSS("opacity", "0");
+  });
+
+  test("on a phone the objects turn with the scroll", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/en");
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    const pilo = clay(page, "bio-astral");
+    await page.evaluate(() => window.scrollTo(0, 60));
+    await expect(pilo).toHaveAttribute("data-frame", /\d/);
+    const before = Number(await pilo.getAttribute("data-frame"));
+    await page.evaluate(() => window.scrollTo(0, 340));
+    await expect.poll(async () => Number(await pilo.getAttribute("data-frame"))).toBeLessThan(before);
+  });
+
+  test("reduced motion: objects are still pictures", async ({ page }) => {
+    const urls = sheets(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/en");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
+    await page.mouse.move(5, 300);
+    await page.evaluate(() => window.scrollTo(0, 200));
+    await page.waitForLoadState("networkidle");
+    expect(urls).toEqual([]);
+    await expect(clay(page, "bio-astral")).toHaveCSS("animation-name", "none");
+    await expect(clay(page, "bio-astral").locator("img")).toBeVisible();
   });
 
   test("keyboard: Tab reaches the hero CTA with the accent focus ring", async ({ page, isMobile }) => {
@@ -88,9 +125,9 @@ test.describe("home page", () => {
 
   test("turkish home renders translated sections", async ({ page }) => {
     await page.goto("/tr");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Yazılım danışmanı, mobil ve web geliştirici.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Emin Dündar Yazılım danışmanı, mobil ve web geliştirici.");
     await expect(page.getByText("Yetkinlikler")).toBeVisible();
     await expect(page.getByTestId("capability").first()).toContainText("5 proje");
-    await expect(page.getByTestId("project")).toHaveCount(4);
+    await expect(page.getByTestId("project")).toHaveCount(5);
   });
 });

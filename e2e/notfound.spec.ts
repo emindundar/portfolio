@@ -72,7 +72,7 @@ for (const scheme of ["light", "dark"] as const) {
     const page = await ctx.newPage();
     await page.goto("/static/missing.png");
     const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-    expect(bg).toBe(scheme === "light" ? "rgb(244, 242, 238)" : "rgb(11, 11, 12)");
+    expect(bg).toBe(scheme === "light" ? "rgb(215, 234, 246)" : "rgb(43, 8, 24)");
     await ctx.close();
   });
 }
@@ -87,6 +87,6 @@ test("global 404 honours the saved theme cookie over the system scheme", async (
   await page.goto("/static/missing.png");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const bg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  expect(bg).toBe("rgb(11, 11, 12)");
+  expect(bg).toBe("rgb(43, 8, 24)");
   await ctx.close();
 });

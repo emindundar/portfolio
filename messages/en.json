@@ -22,11 +22,11 @@
     "allWork": "All work"
   },
   "Hero": {
-    "eyebrow": "Emin Dündar — Istanbul, Türkiye",
     "headline": "Software consultant, mobile and web developer.",
     "sub": "I develop mobile apps with Flutter, web projects with Next.js and services with Node.js. At Feedback Yazılım I work on ERP and NIR integrations, SQL data migration and process automation.",
     "cta": "View projects",
-    "scroll": "Scroll"
+    "location": "Istanbul, Türkiye",
+    "objects": "Projects"
   },
   "Capabilities": {
     "heading": "Capabilities",
@@ -40,10 +40,11 @@
   "AboutTeaser": {
     "heading": "About",
     "body": "I hold a bachelor's degree in Management Information Systems (Pamukkale University, 2025). As a software consultant at Feedback Yazılım I roll out feed-formulation software, move customers' Excel records to SQL, and develop integrations with NIR devices and ERP systems. Alongside that I develop mobile and web applications together with their backends.",
-    "more": "More about me"
+    "more": "More about me",
+    "photoAlt": "Emin Dündar at DevFest İzmir 2024"
   },
   "Cta": {
-    "eyebrow": "Open to roles and projects",
+    "availability": "Open to roles and projects",
     "heading": "Write to me about a role or a project.",
     "button": "Get in touch"
   },
@@ -69,7 +70,6 @@
     "filterLabel": "Filter by capability",
     "count": "{count, plural, =0 {no projects} one {# project} other {# projects}}",
     "empty": "Nothing here yet.",
-    "viewCase": "View case",
     "loading": "Loading projects"
   },
   "Case": {
@@ -128,11 +128,11 @@
     "title": "Colophon",
     "description": "How this site was built: the stack, the design decisions and the process behind it.",
     "p1": "This site is a case study in itself. It was designed as a written spec first, then planned task by task and implemented with Claude Code acting as a subagent team: one agent implements, a fresh one reviews, and I rule on every disagreement.",
-    "p2": "Stack: Next.js 16 (App Router, cache components), React 19, TypeScript, Tailwind v4, next-intl, Velite for git-based MDX content, GSAP + Lenis for motion, OGL for the hero shader.",
+    "p2": "Stack: Next.js 16 (App Router, cache components), React 19, TypeScript, Tailwind v4, next-intl, Velite for git-based MDX content, GSAP + Lenis for motion.",
     "p3": "Every animation degrades to a static page under reduced motion; motion code loads only after hydration, so the first-load JavaScript stays under 180 KB.",
     "p4": "Quality gates run on every pull request: unit tests, Playwright end-to-end tests on desktop and mobile, and Lighthouse budgets for performance, accessibility and SEO.",
     "p5": "The specs and plans are public in the repository.",
-    "p6": "Fonts: Cabinet Grotesk, Satoshi and JetBrains Mono.",
+    "p6": "Fonts: Gabarito, Figtree and JetBrains Mono, all under the open SIL OFL licence. The projects’ 3D objects are modelled in Blender with Python scripts; they turn towards the pointer, on a phone with the scroll.",
     "p7": "Visits are counted with Umami: no cookies, no personal data, and Do Not Track is respected.",
     "stackHeading": "Stack",
     "processHeading": "Process",
@@ -222,12 +222,10 @@
     "sudo": "Permission granted. Taking you to the contact form."
   },
   "Dive": {
-    "title": "In development: Astro",
+    "title": "Look inside Astro",
     "intro": "Scroll down to enter the app.",
     "alt": "Pilo, the round yellow mascot of the Astro app, waves with a red hoop around its waist",
     "outro": "Astro is a daily card app I am developing with Flutter. The 3D characters are made in Blender.",
-    "cta": "Read the case study",
-    "skip": "Skip the animation",
     "energy": {
       "title": "Energy",
       "body": "The user moves the bead on Pilo's hoop to choose the energy of the day. The choice selects the advice."
@@ -243,6 +241,9 @@
     "sky": {
       "title": "Sky",
       "body": "Every answered day becomes a star and seven stars draw a figure. The records stay on the phone."
-    }
+    },
+    "teaser": "The daily card in four steps: scroll to move through the app, close it whenever you like.",
+    "start": "Start the tour",
+    "close": "Close the tour"
   }
 }

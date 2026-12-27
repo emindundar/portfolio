@@ -25,7 +25,6 @@ const eslintConfig = defineConfig([
             { name: "@gsap/react", message: "Only inside components/motion, components/canvas, components/terminal or lib/motion.ts" },
             { name: "lenis", message: "Only inside components/motion or lib/motion.ts" },
             { name: "lenis/react", message: "Only inside components/motion or lib/motion.ts" },
-            { name: "ogl", message: "Only inside components/canvas" },
             { name: "motion", message: "Only inside components/motion" },
             { name: "motion/react", message: "Only inside components/motion" },
           ],

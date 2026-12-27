@@ -24,8 +24,8 @@ export function ThemeToggle() {
   const label = theme === "light" ? t("themeDark") : t("themeLight");
 
   return (
-    <button type="button" onClick={toggle} aria-label={`${t("theme")}: ${label}`} className="font-mono text-muted hover:text-fg">
-      [{label}]
+    <button type="button" onClick={toggle} aria-label={`${t("theme")}: ${label}`} className="min-h-11 text-muted hover:text-fg">
+      {label}
     </button>
   );
 }

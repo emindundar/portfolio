@@ -19,10 +19,10 @@ export async function Nav() {
     // Anchored during view transitions (see app/globals.css): the header never cross-fades or moves.
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-4 border-b border-line bg-bg px-4 py-1 md:px-6 font-mono text-sm"
+      className="sticky top-2 z-40 mx-2 mt-2 flex flex-wrap items-center justify-between gap-x-4 rounded-[1.75rem] bg-surface px-4 py-1 md:top-3 md:mx-6 md:mt-3 md:rounded-full md:px-6 md:py-1.5"
     >
-      <Link href="/" className="inline-flex min-h-11 items-center font-display text-lg">
-        emin dündar
+      <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-[-0.03em]">
+        Emin Dündar
       </Link>
       {/* Below md the nav scrolls horizontally, and overflow-x-auto also clips vertically. `py-1` extends the clip box
           by the 4px the focus ring needs (2px outline + 2px offset); `-my-1` keeps the header height unchanged. */}

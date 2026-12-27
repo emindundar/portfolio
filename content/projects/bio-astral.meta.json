@@ -4,7 +4,7 @@
   "stack": ["Flutter", "Riverpod", "Blender", "Python", "Node.js", "TypeScript", "Docker"],
   "year": 2026,
   "role": "solo",
-  "featured": false,
+  "featured": true,
   "order": 5,
   "cover": { "type": "image", "src": "/media/bio-astral/cover", "frame": "none" },
   "links": {

@@ -4,9 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { alternatesFor, openGraphFor } from "@/lib/seo";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SectionTitle } from "@/components/ui/PageHeader";
 import { DownloadButton } from "@/components/ui/Button";
-import { SectionReveal } from "@/components/motion/SectionReveal";
 import { AboutHero } from "@/components/about/AboutHero";
 import { Skills } from "@/components/about/Skills";
 import { Timeline } from "@/components/about/Timeline";
@@ -35,32 +34,32 @@ export default async function AboutPage({ params }: Props) {
   return (
     <main>
       <AboutHero title={t("title")} intro={t("intro")} portraitAlt={t("title")} />
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="01" title={t("timelineHeading")} />
-        <SectionReveal><Timeline locale={locale} present={t("present")} /></SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("timelineHeading")}</SectionTitle>
+        <Timeline locale={locale} present={t("present")} />
       </section>
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="02" title={t("skillsHeading")} />
-        <SectionReveal><Skills locale={locale} /></SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("skillsHeading")}</SectionTitle>
+        <Skills locale={locale} />
       </section>
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="03" title={t("howHeading")} />
-        <SectionReveal><HowIWork /></SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("howHeading")}</SectionTitle>
+        <HowIWork />
       </section>
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="04" title={t("eventsHeading")} />
-        <SectionReveal><EventsStrip locale={locale} /></SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("eventsHeading")}</SectionTitle>
+        <EventsStrip locale={locale} />
       </section>
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="05" title={t("certsHeading")} />
-        <SectionReveal><Certificates locale={locale} /></SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("certsHeading")}</SectionTitle>
+        <Certificates locale={locale} />
       </section>
-      <section className="px-4 py-12 md:px-6">
-        <SectionHeader number="06" title={t("cvHeading")} />
-        <SectionReveal className="flex flex-wrap gap-4">
-          <div data-reveal><DownloadButton href="/cv/Emin_Dundar_CV_en.pdf">{t("cvDownloadEn")}</DownloadButton></div>
-          <div data-reveal><DownloadButton href="/cv/Emin_Dundar_CV_tr.pdf">{t("cvDownloadTr")}</DownloadButton></div>
-        </SectionReveal>
+      <section className="px-4 py-12 md:px-8 md:py-16">
+        <SectionTitle>{t("cvHeading")}</SectionTitle>
+        <div className="flex flex-wrap gap-4">
+          <DownloadButton href="/cv/Emin_Dundar_CV_en.pdf">{t("cvDownloadEn")}</DownloadButton>
+          <DownloadButton href="/cv/Emin_Dundar_CV_tr.pdf">{t("cvDownloadTr")}</DownloadButton>
+        </div>
       </section>
     </main>
   );

@@ -61,16 +61,17 @@ function BilingualNotFound() {
         <ThemeScript />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg text-fg font-sans">
-        <main className="flex flex-1 flex-col justify-center px-4 py-16 md:px-6">
-          <p className="font-mono text-sm uppercase tracking-wide text-muted">404</p>
+        <main className="flex-1 px-4 py-10 md:px-8">
+          {/* eslint-disable-next-line @next/next/no-img-element -- one small pre-built still */}
+          <img src="/media/objects/geotrack.webp" alt="" width={400} height={400} className="block w-52" />
           {BLOCKS.map(({ lang, href, m }, i) => {
             const Heading = i === 0 ? "h1" : "h2";
             return (
-              <section key={lang} lang={lang} className={i === 0 ? "mt-4" : "mt-12 border-t border-line pt-12"}>
-                <Heading className="font-display text-[clamp(2.5rem,8vw,6rem)] leading-none">{m.title}</Heading>
+              <section key={lang} lang={lang} className={i === 0 ? "mt-4" : "mt-12"}>
+                <Heading className="font-display text-4xl font-bold leading-none tracking-[-0.04em] md:text-6xl">{m.title}</Heading>
                 <p className="mt-4 max-w-xl text-muted">{m.body}</p>
                 <a href={href} className={buttonClasses("ghost", "mt-8")}>
-                  {m.backHome} <span aria-hidden="true">→</span>
+                  {m.backHome}
                 </a>
               </section>
             );

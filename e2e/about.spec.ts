@@ -20,14 +20,13 @@ test.describe("/about", () => {
     await expect(page.locator("main")).toContainText("Şub 2026 — Günümüz");
   });
 
-  test("events strip has three figures with photo and coordinates", async ({ page }) => {
+  test("events strip has three figures with photo and caption", async ({ page }) => {
     await page.goto("/en/about");
     const figures = page.locator("main figure");
     await expect(figures).toHaveCount(3);
     await expect(figures.first().locator("img")).toHaveAttribute("src", /\/media\/events\//);
     await expect(figures.first().locator("img")).toHaveAttribute("alt", "");
     await expect(figures.first().locator("figcaption")).toContainText("DevFest");
-    await expect(figures.first().locator("figcaption")).toContainText("38.4514°N");
   });
 
   test("CV links download and /cv redirects per locale", async ({ page }) => {

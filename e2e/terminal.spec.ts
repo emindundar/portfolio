@@ -77,7 +77,7 @@ test.describe("terminal", () => {
     await input.press("Tab");
     await expect(input).toHaveValue("whoami");
     await input.press("Enter");
-    await expect(dialog(page).getByRole("log")).toContainText("Emin Dündar — Istanbul");
+    await expect(dialog(page).getByRole("log")).toContainText("Emin Dündar, Istanbul");
     await input.press("ArrowUp");
     await expect(input).toHaveValue("whoami");
     // Nothing left to complete: Tab must leave the field.

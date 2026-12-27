@@ -7,6 +7,7 @@ import { alternatesFor, openGraphFor } from "@/lib/seo";
 import { BUDGETS, HONEYPOT_FIELD } from "@/lib/contact";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -36,16 +37,17 @@ export default async function ContactPage({ params }: Props) {
     { href: GITHUB_URL, label: "GitHub" },
   ];
   return (
-    <main className="px-4 py-12 md:px-6 md:py-16">
-      <h1 className="font-display text-[clamp(2.5rem,8vw,6rem)] leading-none">{t("title")}</h1>
-      <p className="mt-4 max-w-xl text-muted">{t("intro")}</p>
-      <div className="mt-12 grid gap-12 md:grid-cols-12">
+    <main>
+      <PageHeader title={t("title")} object="notifyx">
+        <p>{t("intro")}</p>
+      </PageHeader>
+      <div className="grid gap-12 px-4 py-12 md:grid-cols-12 md:px-8 md:py-16">
         <div className="md:col-span-8">
           <ContactForm locale={locale} siteKey={SITE_KEY} linkedinUrl={LINKEDIN_URL} budgets={BUDGETS} honeypotField={HONEYPOT_FIELD} />
         </div>
         <aside className="md:col-span-4">
-          <h2 className="mb-4 font-mono text-xs uppercase tracking-wide text-muted">{t("elsewhere")}</h2>
-          <ul className="grid gap-1 font-mono text-sm">
+          <h2 className="mb-4 font-display text-xl font-bold">{t("elsewhere")}</h2>
+          <ul className="grid gap-1 text-lg">
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center break-all underline underline-offset-4">
                 {CONTACT_EMAIL}

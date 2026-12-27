@@ -26,8 +26,8 @@ function hasToken(form: HTMLFormElement) {
 }
 
 // border-muted, not border-line: the edge of an input has to reach 3:1 against the page (WCAG 1.4.11).
-const control = "block w-full min-h-11 border border-muted bg-surface px-3 py-3 font-sans text-base text-fg hover:border-fg aria-[invalid=true]:border-accent";
-const label = "mb-2 block font-mono text-xs uppercase tracking-wide text-muted";
+const control = "block w-full min-h-11 rounded-2xl border-2 border-muted bg-surface px-4 py-3 font-sans text-base text-fg hover:border-fg aria-[invalid=true]:border-accent";
+const label = "mb-2 block font-semibold";
 const marker = "mt-[0.4em] inline-block h-2 w-2 shrink-0 bg-accent";
 
 type Props = { locale: string; siteKey: string; linkedinUrl: string; budgets: readonly Budget[]; honeypotField: string };
@@ -116,7 +116,7 @@ export function ContactForm({ locale, siteKey, linkedinUrl, budgets, honeypotFie
 
   if (state.status === "success") {
     return (
-      <div className="border border-line bg-surface p-6">
+      <div className="rounded-[2rem] bg-surface p-6">
         <p ref={successRef} tabIndex={-1} role="status" data-contact-status="success" className="flex gap-3 text-lg">
           <span aria-hidden="true" className={marker} />
           {t("success")}
@@ -165,7 +165,7 @@ export function ContactForm({ locale, siteKey, linkedinUrl, budgets, honeypotFie
       className="grid gap-6"
     >
       {errorCode && (
-        <p ref={alertRef} tabIndex={-1} role="alert" data-contact-status="error" className="flex gap-3 border border-accent p-4">
+        <p ref={alertRef} tabIndex={-1} role="alert" data-contact-status="error" className="flex gap-3 rounded-2xl border-2 border-accent p-4">
           <span aria-hidden="true" className={marker} />
           <span>{t.rich(ERROR_KEY[errorCode], { link: linkedin })}</span>
         </p>
@@ -200,7 +200,7 @@ export function ContactForm({ locale, siteKey, linkedinUrl, budgets, honeypotFie
             <option value="">{t("budgetNone")}</option>
             {budgets.map((b) => <option key={b} value={b}>{t(BUDGET_KEY[b])}</option>)}
           </select>
-          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-sm text-muted">▾</span>
+          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-muted">▾</span>
         </div>
         {fieldError("budget")}
       </div>

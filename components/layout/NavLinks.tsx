@@ -16,7 +16,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`${hideOnMobile ? "hidden md:inline-flex" : "inline-flex"} min-h-11 shrink-0 items-center hover:text-fg ${active ? "text-fg" : "text-muted"}`}
+            className={`${hideOnMobile ? "hidden md:inline-flex" : "inline-flex"} min-h-11 shrink-0 items-center decoration-2 underline-offset-8 hover:text-fg ${active ? "text-fg underline" : "text-muted"}`}
           >
             {label}
           </Link>

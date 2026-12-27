@@ -85,7 +85,7 @@ test("every page carries Person and WebSite data; a case adds a CreativeWork by 
   const work = (await ld(page)).find((x) => x["@type"] === "CreativeWork");
   expect(work.author["@id"]).toBe(person["@id"]);
   expect(new URL(work.url).pathname).toBe("/tr/work/geotrack");
-  expect(work.name).toBe(await page.getByRole("heading", { level: 1 }).innerText());
+  expect(work.name).toBe(await page.getByRole("heading", { level: 1 }).textContent());
 });
 
 for (const path of ["/en", "/tr/about", "/tr/work/geotrack"]) {

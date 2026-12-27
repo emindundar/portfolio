@@ -1,7 +1,6 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
-import { hasHardwareGL } from "./helpers/gl";
 
-// Motion is an enhancement: if a lazy motion/WebGL chunk fails to load (flaky network, stale deploy),
+// Motion is an enhancement: if a lazy motion chunk fails to load (flaky network, stale deploy),
 // the page must keep its static content and never fall into an error screen.
 // Chunk file names are content hashes, so the failing chunk is located by its body, not its name.
 
@@ -17,8 +16,6 @@ async function lazyChunks(browser: Browser): Promise<string[]> {
   });
   const html = await (await page.request.get("/en")).text();
   await page.goto("/en");
-  // Everything lazy has arrived: the split headline (GSAP) and Lenis. The shader chunk is part of this set only on hardware GL.
-  await expect(page.locator("h1")).toHaveAttribute("aria-label", HEADLINE);
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
   await page.waitForLoadState("networkidle");
   await ctx.close();
@@ -54,7 +51,7 @@ async function openWithout(browser: Browser, urls: string[]) {
 }
 
 async function expectStaticHome(page: Page, errors: string[]) {
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(HEADLINE);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(HEADLINE);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("main")).toHaveCount(1);
   await expect(page.locator("#__next_error__")).toHaveCount(0);
@@ -65,12 +62,10 @@ async function expectStaticHome(page: Page, errors: string[]) {
 test.describe("motion chunk failure", () => {
   test.skip(({ isMobile }) => isMobile, "chunk graph is identical on mobile; run once");
 
-  test("GSAP chunk fails: the static page stays, no error screen", async ({ browser }) => {
+  test("GSAP chunk (smooth scroll bridge) fails: the static page stays, no error screen", async ({ browser }) => {
     const gsap = await chunksContaining(browser, "registerPlugin");
     const { ctx, page, errors } = await openWithout(browser, gsap);
     await expectStaticHome(page, errors);
-    // No split happened: the headline is still a plain text node.
-    await expect(page.locator("h1")).not.toHaveAttribute("aria-label", /.+/);
     await ctx.close();
   });
 
@@ -82,17 +77,6 @@ test.describe("motion chunk failure", () => {
     await page.mouse.move(400, 400);
     await page.mouse.wheel(0, 800);
     await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeGreaterThan(100);
-    await ctx.close();
-  });
-
-  test("hero shader chunk fails: the poster stays as the static fallback", async ({ browser, page: probe }) => {
-    await probe.goto("/en");
-    test.skip(!(await hasHardwareGL(probe)), "shader chunk is never requested on software GL (poster path)");
-    const shader = await chunksContaining(browser, "uAccent");
-    const { ctx, page, errors } = await openWithout(browser, shader);
-    await expectStaticHome(page, errors);
-    await expect(page.locator("[data-hero-poster='static']")).toHaveCount(1);
-    await expect(page.locator("canvas:not([data-dive-canvas])")).toHaveCount(0);
     await ctx.close();
   });
 });

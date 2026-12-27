@@ -146,7 +146,7 @@ export function TerminalPanel({ data, open, onClose }: PanelProps) {
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={cn(
-        "m-0 w-full max-w-none border-b border-accent bg-bg p-0 font-mono text-sm text-fg backdrop:bg-bg/70",
+        "m-0 w-full max-w-none bg-bg p-0 font-mono text-sm text-fg backdrop:bg-bg/70",
         !reduced && "transition-transform duration-200 ease-out starting:-translate-y-full",
       )}
     >
@@ -154,7 +154,7 @@ export function TerminalPanel({ data, open, onClose }: PanelProps) {
         <div className="flex items-center justify-between border-b border-line px-4 md:px-6">
           <p className="text-muted">emindundar — {t("title")}</p>
           <button type="button" onClick={onClose} className="min-h-11 text-muted hover:text-fg">
-            [{t("close")}]
+            {t("close")}
           </button>
         </div>
         <div ref={output} role="log" aria-label={t("output")} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 -outline-offset-2 md:px-6">

@@ -56,7 +56,7 @@ test.describe("locale routing", () => {
 
   test("language toggle switches locale and keeps path", async ({ page }) => {
     await page.goto("/en");
-    await page.getByRole("link", { name: "[tr]" }).click();
+    await page.getByRole("link", { name: "tr", exact: true }).click();
     await expect(page).toHaveURL(/\/tr$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Yazılım danışmanı");
   });

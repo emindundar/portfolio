@@ -8,12 +8,11 @@ const dimmed = (page: Page) =>
   items(page).evaluateAll((els) => els.filter((e) => Number(getComputedStyle(e).opacity) < 1).length);
 
 test.describe("/work", () => {
-  test("lists all seven projects with numbered rows", async ({ page }) => {
+  test("lists all seven projects with their objects", async ({ page }) => {
     await page.goto("/en/work");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Work");
     await expect(items(page)).toHaveCount(7);
-    await expect(items(page).first()).toContainText("01");
-    await expect(items(page).last()).toContainText("07");
+    expect(await items(page).locator("[data-clay]").evaluateAll((els) => new Set(els.map((e) => e.getAttribute("data-clay"))).size)).toBe(7);
     await expect(page.getByRole("navigation", { name: "Filter by capability" }).getByRole("link")).toHaveCount(6);
     await expect(page.getByRole("link", { name: /^All/ })).toHaveAttribute("aria-current", "page");
   });
@@ -68,12 +67,16 @@ test.describe("/work", () => {
     expect(transformed).toBe(0);
   });
 
-  test("rows show their cover on a phone too, without widening the page", async ({ page }) => {
+  test("rows show their object on a phone too, without widening the page", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("/en/work");
     for (const row of await items(page).all()) {
       await row.scrollIntoViewIfNeeded();
-      await expect(row.locator("img, [data-typo-cover]")).toBeVisible();
+    }
+    await expect(items(page).locator("img")).toHaveCount(7);
+    for (const img of await items(page).locator("img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });

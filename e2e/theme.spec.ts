@@ -24,12 +24,7 @@ test.describe("theme", () => {
     await page.goto("/en");
     await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
     const bg = await page.locator("html").evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(bg).toBe("rgb(244, 242, 238)");
+    expect(bg).toBe("rgb(215, 234, 246)");
   });
 
-  test("no rounded corners on the nav links", async ({ page }) => {
-    await page.goto("/en");
-    const radius = await page.locator("header a").first().evaluate((el) => getComputedStyle(el).borderRadius);
-    expect(radius).toBe("0px");
-  });
 });

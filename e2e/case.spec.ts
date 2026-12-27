@@ -49,10 +49,11 @@ test.describe("/work/[slug]", () => {
     await expect(page.getByRole("link", { name: /^Live/ })).toHaveAttribute("href", "https://evrekakaraoke.vercel.app");
   });
 
-  test("case without cover shows the typographic cover", async ({ page }) => {
+  test("case without cover shows only its object in the header", async ({ page }) => {
     await page.goto("/en/work/cursor-notion-mcp");
-    await expect(page.locator("main [data-typo-cover]")).toHaveCount(1);
-    await expect(page.locator("main img, main video")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Cursor Notion MCP");
+    await expect(page.locator("main header [data-clay=\"cursor-notion-mcp\"] img")).toBeVisible();
+    await expect(page.locator("main video, main [data-frame=\"phone\"], main [data-frame=\"browser\"]")).toHaveCount(0);
   });
 
   test("video cover: reduced motion shows poster only; motion lays the video over the same poster", async ({ page }) => {

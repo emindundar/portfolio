@@ -11,16 +11,16 @@ export function LangToggle() {
   const t = useTranslations("Nav");
 
   return (
-    <nav aria-label={t("lang")} className="flex gap-2 font-mono">
+    <nav aria-label={t("lang")} className="flex gap-1">
       {routing.locales.map((l) => (
         <Link
           key={l}
           href={pathname}
           locale={l}
           aria-current={l === locale ? "true" : undefined}
-          className={cn(l === locale ? "text-fg" : "text-muted hover:text-fg")}
+          className={cn("inline-flex min-h-11 min-w-8 items-center justify-center uppercase", l === locale ? "font-bold text-fg" : "text-muted hover:text-fg")}
         >
-          [{l}]
+          {l}
         </Link>
       ))}
     </nav>

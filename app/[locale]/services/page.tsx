@@ -6,9 +6,9 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { alternatesFor, openGraphFor } from "@/lib/seo";
 import { getServices } from "@/lib/content";
-import { FACET_LABEL_KEYS } from "@/lib/content/facets";
 import { Button } from "@/components/ui/Button";
-import { SectionReveal } from "@/components/motion/SectionReveal";
+import { ClayObject } from "@/components/motion/ClayObject";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,29 +28,29 @@ export default async function ServicesPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Services" });
-  const tc = await getTranslations({ locale, namespace: "Capabilities" });
   const services = getServices(locale);
   return (
-    <main className="px-4 py-12 md:px-6 md:py-16">
-      <h1 className="font-display text-[clamp(2.5rem,8vw,6rem)] leading-none">{t("title")}</h1>
-      <p className="mt-4 max-w-xl text-muted">{t("intro")}</p>
-      <SectionReveal className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">
+    <main>
+      <PageHeader title={t("title")}>
+        <p>{t("intro")}</p>
+      </PageHeader>
+      <div className="grid gap-3 px-2 md:grid-cols-2 md:px-6">
         {services.map((s) => (
-          <article key={s.slug} data-reveal className="flex flex-col gap-4 bg-bg p-6 md:p-8">
-            <p className="font-mono text-xs uppercase tracking-wide text-muted">{tc(FACET_LABEL_KEYS[s.facet])}</p>
-            <h2 className="font-display text-3xl leading-tight">{s.text.title}</h2>
-            <p className="max-w-prose leading-relaxed">{s.text.body}</p>
+          <article key={s.slug} className="flex flex-col gap-5 rounded-[2.25rem] bg-surface p-6 md:min-h-[30rem] md:p-10">
+            <ClayObject slug={s.caseSlug} className="w-36 md:w-48" />
+            <h2 className="mt-auto font-display text-4xl font-bold leading-none tracking-[-0.04em] md:text-5xl">{s.text.title}</h2>
+            <p className="max-w-prose text-lg leading-relaxed">{s.text.body}</p>
             <Link
               href={`/work/${s.caseSlug}`}
               aria-label={`${t("seeCase")}: ${s.text.title}`}
-              className="mt-auto inline-flex min-h-11 items-center self-start font-mono text-sm text-accent underline underline-offset-4"
+              className="inline-flex min-h-11 items-center self-start text-lg font-semibold underline decoration-2 underline-offset-4"
             >
-              {t("seeCase")} →
+              {t("seeCase")}
             </Link>
           </article>
         ))}
-      </SectionReveal>
-      <div className="mt-12">
+      </div>
+      <div className="px-4 py-14 md:px-8 md:py-20">
         <Button href="/contact">{t("cta")}</Button>
       </div>
     </main>

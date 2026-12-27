@@ -1,19 +1,20 @@
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 
-export const cabinet = localFont({
-  src: "../public/fonts/CabinetGrotesk-Variable.woff2",
-  variable: "--font-cabinet",
-  weight: "100 900",
+// Both files are subsets (Latin-1 + Turkish) of the Google Fonts originals, SIL OFL 1.1, see assets/fonts/README.md.
+export const gabarito = localFont({
+  src: "../public/fonts/Gabarito-Variable.woff2",
+  variable: "--font-gabarito",
+  weight: "500 800",
   display: "swap",
 });
 
-export const satoshi = localFont({
-  src: "../public/fonts/Satoshi-Variable.woff2",
+export const figtree = localFont({
+  src: "../public/fonts/Figtree-Variable.woff2",
   weight: "300 900",
-  variable: "--font-satoshi",
+  variable: "--font-figtree",
   display: "swap",
-  // Only the LCP font (Cabinet, hero headline) is preloaded; body/mono fonts must not compete with it.
+  // Only the display font (largest text on every page) is preloaded; body/mono fonts must not compete with it.
   preload: false,
 });
 
@@ -31,4 +32,4 @@ export const jetbrains = JetBrains_Mono({
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
-export const fontClassNames = `${cabinet.variable} ${satoshi.variable} ${jetbrains.variable}`;
+export const fontClassNames = `${gabarito.variable} ${figtree.variable} ${jetbrains.variable}`;

@@ -22,11 +22,11 @@
     "allWork": "Tüm işler"
   },
   "Hero": {
-    "eyebrow": "Emin Dündar — İstanbul, Türkiye",
     "headline": "Yazılım danışmanı, mobil ve web geliştirici.",
     "sub": "Flutter ile mobil uygulamalar, Next.js ile web projeleri, Node.js ile servisler geliştiriyorum. Feedback Yazılım'da ERP ve NIR entegrasyonları, SQL veri taşıma ve süreç otomasyonu üzerinde çalışıyorum.",
     "cta": "Projeleri incele",
-    "scroll": "Kaydır"
+    "location": "İstanbul, Türkiye",
+    "objects": "Projeler"
   },
   "Capabilities": {
     "heading": "Yetkinlikler",
@@ -40,10 +40,11 @@
   "AboutTeaser": {
     "heading": "Hakkımda",
     "body": "Pamukkale Üniversitesi Yönetim Bilişim Sistemleri mezunuyum (2025). Feedback Yazılım'da yazılım danışmanı olarak yem formülasyon yazılımını devreye alıyor, müşterilerin Excel kayıtlarını SQL'e taşıyor, NIR cihazları ve ERP sistemleriyle entegrasyonlar geliştiriyorum. Bunun yanında mobil ve web uygulamalarını backend'leriyle birlikte geliştiriyorum.",
-    "more": "Devamı"
+    "more": "Devamı",
+    "photoAlt": "Emin Dündar, DevFest İzmir 2024 etkinliğinde"
   },
   "Cta": {
-    "eyebrow": "İş teklifi ve projelere açığım",
+    "availability": "İş teklifi ve projelere açığım",
     "heading": "İş teklifi veya projeniz için bana yazın.",
     "button": "İletişime geç"
   },
@@ -69,7 +70,6 @@
     "filterLabel": "Yetkinliğe göre filtrele",
     "count": "{count, plural, =0 {proje yok} one {# proje} other {# proje}}",
     "empty": "Burada henüz bir şey yok.",
-    "viewCase": "Çalışmayı incele",
     "loading": "Projeler yükleniyor"
   },
   "Case": {
@@ -128,11 +128,11 @@
     "title": "Künye",
     "description": "Bu site nasıl yapıldı: kullanılan teknolojiler, tasarım kararları ve arkasındaki süreç.",
     "p1": "Bu site başlı başına bir vaka çalışması. Önce yazılı bir spec olarak tasarlandı, sonra görev görev planlandı ve Claude Code alt ajanlarından oluşan bir ekiple geliştirildi: bir ajan yazıyor, yeni bir ajan gözden geçiriyor, her anlaşmazlıkta kararı ben veriyorum.",
-    "p2": "Teknolojiler: Next.js 16 (App Router, cache components), React 19, TypeScript, Tailwind v4, next-intl, git tabanlı MDX içerik için Velite, hareket için GSAP + Lenis, hero shader için OGL.",
+    "p2": "Teknolojiler: Next.js 16 (App Router, cache components), React 19, TypeScript, Tailwind v4, next-intl, git tabanlı MDX içerik için Velite, hareket için GSAP + Lenis.",
     "p3": "Hareket azaltma tercihi açıkken her animasyonun yerini statik görünüm alır; hareket kodu yalnızca hydration sonrası yüklenir, böylece ilk yükleme JavaScript'i 180 KB'ın altında kalır.",
     "p4": "Kalite kontrolleri her pull request'te çalışır: birim testleri, masaüstü ve mobilde Playwright ile uçtan uca testler, performans, erişilebilirlik ve SEO için Lighthouse bütçeleri.",
     "p5": "Spec ve planlar repoda herkese açık.",
-    "p6": "Yazı tipleri: Cabinet Grotesk, Satoshi ve JetBrains Mono.",
+    "p6": "Yazı tipleri: Gabarito, Figtree ve JetBrains Mono; üçü de açık lisanslı (SIL OFL). Projelerin 3B nesneleri Blender’da Python betikleriyle üretildi; imlece, telefonda kaydırmaya göre dönerler.",
     "p7": "Ziyaretler Umami ile sayılır: çerez kullanılmaz, kişisel veri toplanmaz ve Do Not Track tercihine uyulur.",
     "stackHeading": "Teknolojiler",
     "processHeading": "Süreç",
@@ -222,12 +222,10 @@
     "sudo": "Yetki verildi. İletişim formuna gidiyorsunuz."
   },
   "Dive": {
-    "title": "Geliştirme aşamasında: Astro",
+    "title": "Astro'nun içini gezin",
     "intro": "Uygulamanın içine girmek için aşağı kaydırın.",
     "alt": "Astro uygulamasının yuvarlak sarı maskotu Pilo, belinde kırmızı çemberle el sallıyor",
     "outro": "Astro, Flutter ile geliştirdiğim günlük kart uygulaması. 3B karakterler Blender ile hazırlandı.",
-    "cta": "Çalışmayı incele",
-    "skip": "Animasyonu geç",
     "energy": {
       "title": "Enerji",
       "body": "Kullanıcı, Pilo'nun çemberindeki boncuğu kaydırarak günün enerjisini seçiyor. Öğüdü bu seçim belirliyor."
@@ -243,6 +241,9 @@
     "sky": {
       "title": "Gökyüzü",
       "body": "Cevap verilen her gün bir yıldız oluyor, yedi yıldız bir şekil çiziyor. Kayıtlar telefonda kalıyor."
-    }
+    },
+    "teaser": "Dört adımda günlük kart: kaydırdıkça uygulamanın içinde ilerlersiniz, istediğiniz an kapatırsınız.",
+    "start": "Turu başlat",
+    "close": "Turu kapat"
   }
 }

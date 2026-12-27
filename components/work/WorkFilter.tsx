@@ -15,7 +15,7 @@ export async function WorkFilter({ active, projects }: { active: Facet | null; p
     ...FACETS.map((f) => ({ facet: f, label: tc(FACET_LABEL_KEYS[f]), count: counts[f] })),
   ];
   return (
-    <nav aria-label={t("filterLabel")} data-work-filter className="mt-12">
+    <nav aria-label={t("filterLabel")} data-work-filter className="px-4 pb-8 md:px-8">
       <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {chips.map((c) => {
           const current = c.facet === active;
@@ -26,7 +26,7 @@ export async function WorkFilter({ active, projects }: { active: Facet | null; p
                 aria-current={current ? "page" : undefined}
                 scroll={false}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-2 border px-4 font-mono text-sm uppercase tracking-wide transition-colors duration-200",
+                  "inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-5 font-display text-lg font-semibold",
                   current ? "border-fg bg-fg text-bg" : "border-line text-fg hover:border-fg",
                 )}
               >

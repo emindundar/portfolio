@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { eyebrowText, fitTitle, OG_SIZE } from "./template";
+import { readFileSync } from "node:fs";
+import { fitTitle, OG_BG, OG_FG, OG_SIZE } from "./template";
 
 describe("fitTitle", () => {
   it("keeps short titles large", () => expect(fitTitle("GeoTrack")).toEqual({ fontSize: 112, text: "GeoTrack" }));
@@ -27,9 +28,8 @@ describe("fitTitle", () => {
 
 it("uses the standard Open Graph size", () => expect(OG_SIZE).toEqual({ width: 1200, height: 630 }));
 
-describe("eyebrowText", () => {
-  it("upper-cases with the locale's rules (dotted capital I in Turkish)", () => {
-    expect(eyebrowText("Mobil · Veri & ERP · 2026", "tr")).toBe("MOBİL · VERİ & ERP · 2026");
-    expect(eyebrowText("Mobile · Data & ERP · 2026", "en")).toBe("MOBILE · DATA & ERP · 2026");
-  });
+it("uses the site's light colours", () => {
+  const light = readFileSync("app/globals.css", "utf8").match(/:root\[data-theme="light"\] \{([^}]+)\}/)![1]!;
+  expect(light).toContain(`--bg: ${OG_BG};`);
+  expect(light).toContain(`--fg: ${OG_FG};`);
 });

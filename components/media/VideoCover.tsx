@@ -89,7 +89,7 @@ export function VideoCover({ mp4, webm, poster, width, height, alt, pauseLabel, 
             type="button"
             data-video-toggle
             onClick={toggle}
-            className="absolute right-2 bottom-2 inline-flex min-h-11 min-w-11 items-center justify-center border border-line bg-bg px-3 font-mono text-xs uppercase text-fg hover:text-accent"
+            className="absolute right-2 bottom-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-bg px-4 text-sm font-semibold text-fg"
           >
             {paused ? playLabel : pauseLabel}
           </button>

@@ -11,15 +11,14 @@ export async function NowPanel({ locale }: { locale: Locale }) {
   const now = getNow(locale);
   const stats = await getNowStats();
   return (
-    <section aria-labelledby="now-heading" data-now className="border-y border-line px-4 py-6 md:px-6">
-      <div className="grid gap-4 font-mono text-sm md:grid-cols-12">
-        <h2 id="now-heading" className="flex items-center gap-2 uppercase text-muted md:col-span-2">
-          <span className="inline-block h-2 w-2 bg-accent" aria-hidden="true" />
+    <section aria-labelledby="now-heading" data-now className="mx-4 rounded-[2rem] bg-surface px-6 py-6 md:mx-8 md:px-8">
+      <div className="grid gap-4 md:grid-cols-12">
+        <h2 id="now-heading" className="font-display text-lg font-bold md:col-span-2">
           {t("heading")}
         </h2>
         <div className="md:col-span-6">
-          <p className="font-sans text-base text-fg">{now.text}</p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="text-lg">{now.text}</p>
+          <p className="mt-1 text-sm text-muted">
             {t("updated")} <time dateTime={now.updated}>{formatDate(now.updated, locale)}</time>
           </p>
         </div>
@@ -34,7 +33,7 @@ export async function NowPanel({ locale }: { locale: Locale }) {
               <time dateTime={stats.pushedAt}>{formatDate(stats.pushedAt, locale)}</time>
             </p>
             {stats.commits30d !== null && <p className="text-muted">{t("commits", { count: stats.commits30d })}</p>}
-            <p className="mt-1 text-xs text-muted">{t("source")}</p>
+            <p className="mt-1 text-sm text-muted">{t("source")}</p>
           </div>
         )}
       </div>

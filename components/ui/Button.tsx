@@ -10,9 +10,9 @@ type Props = {
 
 export function buttonClasses(variant: "primary" | "ghost" = "primary", className?: string) {
   return cn(
-    "inline-flex min-h-11 items-center gap-2 border px-5 font-mono text-sm uppercase tracking-wide transition-colors duration-200",
-    variant === "primary" && "border-accent bg-accent text-bg hover:bg-transparent hover:text-accent",
-    variant === "ghost" && "border-line text-fg hover:border-fg",
+    "inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-fg px-7 font-display text-lg font-semibold transition-colors duration-200",
+    variant === "primary" && "bg-fg text-bg hover:bg-transparent hover:text-fg",
+    variant === "ghost" && "text-fg hover:bg-fg hover:text-bg",
     className,
   );
 }

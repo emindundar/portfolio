@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { alternatesFor, openGraphFor } from "@/lib/seo";
 import { getProjects } from "@/lib/content";
 import { parseFacet, filterProjects } from "@/lib/content/filter";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { WorkFilter } from "@/components/work/WorkFilter";
 import { WorkList } from "@/components/work/WorkList";
 
@@ -32,9 +33,8 @@ const STREAMED = 'body>div[hidden][id^="S:"]';
 const NO_SCRIPT_CSS =
   `@layer theme{${STREAMED}{display:block!important}}` +
   `[data-work-pending]{display:none}` +
-  `${STREAMED}{order:1;padding:0 1rem 3rem}` +
-  `body>footer{order:2}` +
-  `@media (min-width:48rem){${STREAMED}{padding:0 1.5rem 4rem}}`;
+  `${STREAMED}{order:1}` +
+  `body>footer{order:2}`;
 
 // The only part that reads searchParams: dynamic hole inside the static shell (cacheComponents).
 async function List({ params, searchParams }: Props) {
@@ -57,12 +57,13 @@ export default async function WorkPage(props: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Work" });
   return (
-    <main className="px-4 py-12 md:px-6 md:py-16">
-      <h1 className="font-display text-[clamp(2.5rem,8vw,6rem)] leading-none">{t("title")}</h1>
-      <p className="mt-4 max-w-xl text-muted">{t("description")}</p>
+    <main>
+      <PageHeader title={t("title")}>
+        <p>{t("description")}</p>
+      </PageHeader>
       <Suspense
         fallback={
-          <div data-work-pending className="mt-12 min-h-dvh border-t border-line pt-6 font-mono text-muted">
+          <div data-work-pending className="min-h-dvh px-4 pt-6 text-muted md:px-8">
             <p role="status" className="sr-only">
               {t("loading")}
             </p>

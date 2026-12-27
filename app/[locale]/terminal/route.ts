@@ -14,7 +14,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
   const t = await getTranslations({ locale });
   const data: TerminalData = {
     projects: getProjects(locale).map(({ slug, title, year, facets, stack }) => ({ slug, title, year, facets, stack })),
-    whoami: [t("Hero.eyebrow"), t("Hero.headline"), t("AboutTeaser.body"), t("Cta.eyebrow")],
+    whoami: [`Emin Dündar, ${t("Hero.location")}`, t("Hero.headline"), t("AboutTeaser.body"), t("Cta.availability")],
     skills: getSkills(locale),
     channels: [
       { label: t("Contact.email"), text: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },

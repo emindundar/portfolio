@@ -86,8 +86,15 @@ describe("project content cross-references", () => {
     });
     expect(counts[0], `${slug}: same number of steps in en and tr`).toBe(counts[1]);
   });
-  it("featured set is geotrack, kipgoz, gymai, karaoke-sync", () => {
-    expect(metas.filter((m) => m.featured).map((m) => m.slug).sort()).toEqual(["geotrack", "gymai", "karaoke-sync", "kipgoz"]);
+  it("featured set is geotrack, kipgoz, gymai, karaoke-sync, bio-astral", () => {
+    expect(metas.filter((m) => m.featured).map((m) => m.slug).sort()).toEqual(["bio-astral", "geotrack", "gymai", "karaoke-sync", "kipgoz"]);
+  });
+  it("every project has its clay object: still, turn sheet and OG picture", () => {
+    for (const { slug } of metas) {
+      for (const file of [`public/media/objects/${slug}.webp`, `public/media/objects/${slug}-turn.webp`, `assets/objects/${slug}.png`]) {
+        expect(existsSync(file), file).toBe(true);
+      }
+    }
   });
   it("order values are 1..7 and unique", () => {
     expect(metas.map((m) => m.order).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7]);

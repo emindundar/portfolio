@@ -51,9 +51,9 @@ export function Terminal({ locale }: { locale: string }) {
         aria-keyshortcuts="Control+K Meta+K"
         title={`${t("open")} (Ctrl/⌘+K)`}
         data-terminal-open
-        className="font-mono text-muted hover:text-fg"
+        className="min-h-11 min-w-8 font-mono text-muted hover:text-fg"
       >
-        [&gt;_]
+        &gt;_
       </button>
       {loaded && <loaded.Panel data={loaded.data} open={open} onClose={() => setOpen(false)} />}
     </>

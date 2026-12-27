@@ -43,7 +43,7 @@ function A({ href = "", children, ...rest }: ComponentProps<"a">) {
 function H2({ children, ...rest }: ComponentProps<"h2">) {
   const id = slugify(textOf(children));
   return (
-    <h2 id={id || undefined} className="mt-12 mb-4 font-display text-2xl md:text-3xl" {...rest}>
+    <h2 id={id || undefined} className="mt-12 mb-4 font-display text-3xl md:text-4xl" {...rest}>
       {children}
     </h2>
   );

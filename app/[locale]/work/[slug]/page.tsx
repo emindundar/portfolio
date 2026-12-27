@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -11,6 +10,7 @@ import { caseLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { MediaCover } from "@/components/media/MediaCover";
+import { AppDive } from "@/components/case/AppDive";
 import { CaseHeader } from "@/components/case/CaseHeader";
 import { CaseAside } from "@/components/case/CaseAside";
 import { CaseGallery } from "@/components/case/CaseGallery";
@@ -44,13 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Hero sizing lives here, not in MediaCover: the phone frame is capped to ~70% of the viewport height
-// (width = height × 9/19.5), a frameless image gets breathing room instead of being upscaled, and the
-// typographic cover becomes a wide band on desktop instead of a 4:3 block taller than the fold.
+// (width = height × 9/19.5). Projects without a cover have none here: the header stands alone.
 const HERO_BOX =
-  "mt-8 md:mt-12 " +
-  "[&_[data-frame=phone]]:max-w-[min(20rem,32svh)] " +
-  "[&_[data-frame=none]]:p-6 md:[&_[data-frame=none]]:p-12 " +
-  "[&_[data-typo-cover]]:aspect-auto [&_[data-typo-cover]]:min-h-64 [&_[data-typo-cover]]:gap-8 md:[&_[data-typo-cover]]:min-h-80";
+  "mt-10 rounded-[2.25rem] has-[[data-frame=phone]]:bg-surface has-[[data-frame=phone]]:py-10 [&_[data-frame=none]_img]:rounded-[2.25rem] md:mt-14 [&_[data-frame=phone]]:max-w-[min(20rem,32svh)]";
 
 export default async function CasePage({ params }: Props) {
   const { locale, slug } = await params;
@@ -65,34 +61,37 @@ export default async function CasePage({ params }: Props) {
   const facetLabels = project.facets.map((f) => tc(FACET_LABEL_KEYS[f]));
 
   return (
-    <main className="px-4 py-12 md:px-6 md:py-16">
+    <main>
       <JsonLd data={caseLd({ locale, project, image: `/${locale}/work/${project.slug}/opengraph-image` })} />
-      {project.fallback && (
-        <p role="note" className="mb-6 border border-line px-3 py-2 font-mono text-sm text-muted">
-          {t("fallbackNote")}
-        </p>
-      )}
-      {/* The cover is in the first mobile viewport and larger than the <h1>, so it is the LCP candidate: it is fetched
-          eagerly with high priority (image covers and the video poster). The typographic cover has no request. */}
-      <CaseHeader project={project} facetLabels={facetLabels} />
-      <div className={HERO_BOX}>
-        <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-          <MediaCover
-            project={project}
-            kind="hero"
-            facetLabels={facetLabels}
-            priority
-            videoLabels={{ pause: t("videoPause"), play: t("videoPlay") }}
-          />
-        </ViewTransition>
+      <div className="px-4 pb-12 pt-10 md:px-8 md:pb-16 md:pt-16">
+        {project.fallback && (
+          <p role="note" className="mb-6 inline-block rounded-full bg-surface px-4 py-2">
+            {t("fallbackNote")}
+          </p>
+        )}
+        <CaseHeader project={project} facetLabels={facetLabels} />
+        {/* On a phone the cover can be larger than the title, so it is an LCP candidate: fetched eagerly with high priority. */}
+        {project.cover && (
+          <div className={HERO_BOX}>
+            <MediaCover
+              project={project}
+              kind="hero"
+              priority
+              videoLabels={{ pause: t("videoPause"), play: t("videoPlay") }}
+            />
+          </div>
+        )}
       </div>
-      <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-x-6">
-        <article className="prose-brutal min-w-0 md:col-span-8">
-          <MDXContent code={project.code} />
-        </article>
-        <CaseAside project={project} className="md:col-span-4" />
+      {project.slug === "bio-astral" && <AppDive />}
+      <div className="px-4 md:px-8">
+        <div className="mt-12 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-x-6">
+          <article className="prose-brutal min-w-0 text-lg md:col-span-8">
+            <MDXContent code={project.code} />
+          </article>
+          <CaseAside project={project} className="md:col-span-4" />
+        </div>
+        {project.gallery && <CaseGallery items={project.gallery} locale={locale} />}
       </div>
-      {project.gallery && <CaseGallery items={project.gallery} locale={locale} />}
       <CaseNav prev={all[idx - 1]} next={all[idx + 1]} />
     </main>
   );
