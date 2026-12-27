@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils/cn";
 import { ViewTransition } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Project } from "@/lib/content";
@@ -26,7 +27,7 @@ export async function CaseHeader({ project, facetLabels }: { project: Project; f
       {/* Astro's cover right below already shows Pilo. */}
       {project.slug !== "bio-astral" && (
         <ViewTransition name={`object-${project.slug}`} share="morph" default="none">
-          <ClayObject slug={project.slug} drift={0} eager className="-mt-4 w-40 justify-self-end md:-mt-32 md:w-[min(26vw,26rem)]" />
+          <ClayObject slug={project.slug} drift={0} eager className={cn("justify-self-end md:-mt-32 md:mb-0 md:w-[min(26vw,26rem)]", project.cover ? "z-10 -mb-24 -mt-6 w-28" : "-mt-4 w-40")} />
         </ViewTransition>
       )}
     </header>

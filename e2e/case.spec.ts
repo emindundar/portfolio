@@ -49,6 +49,16 @@ test.describe("/work/[slug]", () => {
     await expect(page.getByRole("link", { name: /^Live/ })).toHaveAttribute("href", "https://evrekakaraoke.vercel.app");
   });
 
+  test("on a phone the video cover fits on the first screen (otherwise the late video becomes the LCP)", async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 823 });
+    for (const locale of ["en", "tr"]) {
+      await page.goto(`/${locale}/work/karaoke-sync`);
+      await page.evaluate(() => document.fonts.ready);
+      const box = (await page.locator("main img[data-video-poster]").boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(823);
+    }
+  });
+
   test("case without cover shows only its object in the header", async ({ page }) => {
     await page.goto("/en/work/cursor-notion-mcp");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Cursor Notion MCP");
